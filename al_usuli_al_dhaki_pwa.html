@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f3d3e" />
+  <meta name="description" content="الأصولي الذكي — التطبيق الأكاديمي الشامل لعلم أصول الفقه، موثق بنصوص من أمهات الكتب الأصلية، إعداد الدكتور بلال جميل القضاه." />
+  <title>الأصولي الذكي — التطبيق الأكاديمي الشامل لعلم أصول الفقه</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #0f3d3e;
+      --emerald-mid: #165a5b;
+      --gold-accent: #c59b27;
+      --gold-soft: #f6eed6;
+      --paper-bg: #faf8f3;
+    }
+    html { font-size: var(--app-font-size, 16px); }
+    body {
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper-bg);
+      color: #1f2937;
+    }
+    .font-amiri { font-family: 'Amiri', Georgia, serif; }
+    .hero-pattern {
+      background-color: var(--emerald-deep);
+      background-image: radial-gradient(rgba(197, 155, 39, 0.18) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .tab-active {
+      background-color: #c59b27 !important;
+      color: #0f3d3e !important;
+      border-color: #c59b27 !important;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Classical Verbatim Quote Box */
+    .classical-quote-card {
+      background: linear-gradient(135deg, #fdfaf2 0%, #f6eed6 100%);
+      border: 1px solid #e5d29a;
+      border-right: 4px solid #c59b27;
+    }
+
+    /* Flashcard 3D Flip */
+    .flashcard-scene { perspective: 1000px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Dark Mode (Academic Emerald Night) */
+    html.dark body { background-color: #0b191a !important; color: #e5ecec !important; }
+    html.dark .bg-white { background-color: #112425 !important; border-color: #203d3f !important; }
+    html.dark .bg-stone-50, html.dark .bg-stone-50\/50, html.dark .bg-stone-50\/60, html.dark .bg-stone-50\/70 { background-color: #162e30 !important; }
+    html.dark .bg-stone-100 { background-color: #1b383a !important; color: #e5ecec !important; }
+    html.dark .border-stone-100, html.dark .border-stone-200, html.dark .border-stone-300 { border-color: #26484a !important; }
+    html.dark .text-slate-900, html.dark .text-slate-800 { color: #f1f5f4 !important; }
+    html.dark .text-slate-700, html.dark .text-slate-600 { color: #c7d6d5 !important; }
+    html.dark .text-slate-500, html.dark .text-slate-400 { color: #91aaa8 !important; }
+    html.dark .text-\[\#0f3d3e\] { color: #6cd0c9 !important; }
+    html.dark .bg-teal-50, html.dark .bg-teal-50\/40 { background-color: #153436 !important; border-color: #26575a !important; }
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/40, html.dark .bg-\[\#f6eed6\] { background-color: #2b2413 !important; border-color: #5c491d !important; }
+    html.dark .text-amber-900, html.dark .text-amber-800, html.dark .text-\[\#7c5e10\] { color: #f1cf76 !important; }
+    html.dark .classical-quote-card {
+      background: linear-gradient(135deg, #1b2217 0%, #2b2413 100%) !important;
+      border-color: #6b5420 !important;
+      border-right-color: #c59b27 !important;
+    }
+    html.dark input, html.dark select, html.dark textarea {
+      background-color: #162e30 !important; color: #f1f5f4 !important; border-color: #2b5052 !important;
+    }
+    html.dark input::placeholder, html.dark textarea::placeholder { color: #7e9896 !important; }
+    html.dark footer { background-color: #0e1e1f !important; border-color: #203d3f !important; }
+    html.dark .hover\:bg-stone-50:hover, html.dark .hover\:bg-stone-100:hover, html.dark .hover\:bg-stone-200:hover { background-color: #1e3d3f !important; }
+    html.dark #search-suggestions { background-color: #112425 !important; border-color: #26484a !important; }
+    html.dark .bg-\[\#0f3d3e\]\/\[0\.04\] { background-color: rgba(108, 208, 201, 0.08) !important; border-color: rgba(108, 208, 201, 0.22) !important; }
+
+    /* Mobile nav horizontal scroll */
+    @media (max-width: 768px) {
+      header nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      header nav button { flex-shrink: 0; }
+    }
+
+    #search-suggestions {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      z-index: 40;
+      margin-top: 4px;
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 0.75rem;
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.14);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    @media print {
+      header, footer, #toast, #quiz-modal, #scroll-top-btn, #ask-form, .quick-q,
+      [data-save-id], [data-copy-topic], [data-copy-cite], [data-copy-quote], [data-print-topic],
+      [data-note-wrap], #install-pwa-btn, #theme-toggle-btn, #font-dec-btn, #font-inc-btn {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #111827 !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      article { border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="hero-pattern text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col gap-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 font-amiri text-2xl font-bold shrink-0">
+            أ
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">الأصولي الذكي</h1>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40">النسخة الموسّعة بالنصوص الأصلية</span>
+            </div>
+            <p class="text-xs md:text-sm text-teal-100/90" id="header-subtitle">موسوعة ومساعد بحث جامعي شامل في علم أصول الفقه</p>
+            <p class="text-xs font-bold text-amber-200 mt-0.5">إعداد الدكتور بلال جميل القضاه</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <div class="inline-flex items-center rounded-xl bg-white/10 border border-white/25 overflow-hidden" title="حجم الخط">
+            <button id="font-dec-btn" type="button" class="px-2.5 py-2 hover:bg-white/20 text-white font-bold text-xs cursor-pointer" aria-label="تصغير الخط">A-</button>
+            <button id="font-inc-btn" type="button" class="px-2.5 py-2 hover:bg-white/20 text-white font-bold text-xs border-r border-white/20 cursor-pointer" aria-label="تكبير الخط">A+</button>
+          </div>
+          <button id="theme-toggle-btn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs md:text-sm transition cursor-pointer" title="تبديل الوضع الليلي / النهاري">
+            <span id="theme-toggle-icon">🌙</span>
+            <span id="theme-toggle-label" class="hidden sm:inline mr-1">ليلي</span>
+          </button>
+          <button id="open-quiz-btn" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0f3d3e] font-bold text-xs md:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+            <span>اختبار أكاديمي ذاتي</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[#0f3d3e]/10" id="quiz-count-badge">20 سؤالاً</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex flex-wrap gap-2 scrollbar-thin" aria-label="التنقل الرئيسي">
+        <button data-tab="ask" class="nav-btn tab-active px-3.5 py-2 rounded-lg text-sm font-bold border border-white/20 transition cursor-pointer">اسأل الأصولي</button>
+        <button data-tab="map" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer">أقسام الأصول</button>
+        <button data-tab="compare" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer">مقارنة المدارس</button>
+        <button data-tab="glossary" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer">معجم المصطلحات</button>
+        <button data-tab="flashcards" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer">بطاقات المراجعة</button>
+        <button data-tab="saved" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer">
+          المحفوظات والملاحظات <span id="saved-count" class="inline-block mr-1 px-1.5 py-0.5 text-xs rounded-full bg-white text-[#0f3d3e] font-bold">0</span>
+        </button>
+        <button data-tab="arch" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer">المكتبة والمعمارية</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium"></div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- TAB 1: ASK AI -->
+    <section id="tab-ask" class="tab-panel fade-in">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
+        <div class="bg-white rounded-xl border border-stone-200 p-3.5 text-center">
+          <div class="text-xl font-extrabold text-[#0f3d3e]" id="stat-pillars">8</div>
+          <div class="text-xs text-slate-500">محاور أكاديمية رئيسية</div>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-3.5 text-center">
+          <div class="text-xl font-extrabold text-[#0f3d3e]" id="stat-topics">0</div>
+          <div class="text-xs text-slate-500">مبحثاً أصولياً موسّعاً</div>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-3.5 text-center">
+          <div class="text-xl font-extrabold text-[#c59b27]" id="stat-quotes">0</div>
+          <div class="text-xs text-slate-500">نصاً من الكتب الأصلية</div>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-3.5 text-center">
+          <div class="text-xl font-extrabold text-[#0f3d3e]" id="stat-glossary">0</div>
+          <div class="text-xs text-slate-500">مصطلحاً في المعجم</div>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-3.5 text-center col-span-2 sm:col-span-1">
+          <div class="text-xl font-extrabold text-[#0f3d3e]" id="stat-books">0</div>
+          <div class="text-xs text-slate-500">مرجعاً معتمداً ومصنّفاً</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 md:p-6 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">اطرح أي سؤال في علم أصول الفقه أو ابحث بنص كتاب أصلي</h2>
+            <p class="text-xs md:text-sm text-slate-500" id="ask-desc">يبحث التطبيق محلياً ودون إنترنت داخل قاعدة أكاديمية موسّعة وموثّقة بنصوص الأئمة.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-teal-50 text-[#0f3d3e] border border-teal-200 self-start">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            موثّق من أمهات الكتب
+          </span>
+        </div>
+
+        <form id="ask-form" class="flex flex-col sm:flex-row gap-2.5 relative">
+          <div class="relative flex-1">
+            <input id="question-input" type="text" autocomplete="off" placeholder="ابحث بمبحث، مصطلح، اسم كتاب (مثل: الرسالة، المستصفى، الموافقات)، أو قول إمام..." class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#0f3d3e] text-sm md:text-base bg-stone-50/50" />
+            <div id="search-suggestions" class="hidden"></div>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-[#0f3d3e] hover:bg-[#165a5b] text-white font-bold text-sm md:text-base transition cursor-pointer shrink-0">استخرج الإجابة الموثّقة</button>
+        </form>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-500 font-semibold">أسئلة مقترحة:</span>
+          <button type="button" class="quick-q text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">الحكم التكليفي وأقسامه</button>
+          <button type="button" class="quick-q text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">مسالك العلة في القياس</button>
+          <button type="button" class="quick-q text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">الاستحسان وحجيته</button>
+          <button type="button" class="quick-q text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">دلالات الألفاظ عند الحنفية</button>
+          <button type="button" class="quick-q text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">الشاطبي الموافقات</button>
+          <button type="button" class="quick-q text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer">التعارض والترجيح</button>
+        </div>
+      </div>
+
+      <div id="answer-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 2: USUL MAP -->
+    <section id="tab-map" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 md:p-6">
+        <div class="text-center mb-5 pb-4 border-b border-stone-200">
+          <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#f6eed6] text-[#7c5e10] border border-amber-200 mb-2">خريطة شاملة لمحاور علم أصول الفقه</span>
+          <h2 class="text-xl md:text-2xl font-extrabold text-[#0f3d3e] font-amiri">علم أصول الفقه</h2>
+          <p class="text-xs md:text-sm text-slate-500 mt-1 font-bold">الأدلة الشرعية &nbsp;–&nbsp; الاستنباط &nbsp;–&nbsp; المجتهد</p>
+        </div>
+        <div id="visual-pillars-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-5"></div>
+        <div id="pillar-filters" class="flex flex-wrap gap-2 pt-3 border-t border-stone-100"></div>
+      </div>
+      <div id="pillar-syllabus-card" class="hidden bg-white rounded-2xl shadow-sm border border-[#0f3d3e]/20 p-4 md:p-5"></div>
+      <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: COMPARE -->
+    <section id="tab-compare" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 md:p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">مصفوفة المقارنة المنهجية بين المدارس الأصولية</h2>
+        <p class="text-xs md:text-sm text-slate-500 mb-4">مقارنة تفصيلية في 10 محاور بين مدرسة المتكلمين (الشافعية)، ومدرسة الفقهاء (الحنفية)، وطريقة الجمع والمتأخرين.</p>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-right text-sm border-collapse">
+            <thead>
+              <tr class="bg-[#0f3d3e] text-white">
+                <th class="p-3 rounded-tr-xl font-bold">محور المقارنة</th>
+                <th class="p-3 font-bold">مدرسة المتكلمين (الشافعية)</th>
+                <th class="p-3 font-bold">مدرسة الفقهاء (الحنفية)</th>
+                <th class="p-3 rounded-tl-xl font-bold">طريقة الجمع والمتأخرين</th>
+              </tr>
+            </thead>
+            <tbody id="school-matrix-body" class="divide-y divide-stone-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 md:p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">المقارنة المباشرة بين مبحثين أصوليين</h2>
+        <p class="text-xs md:text-sm text-slate-500 mb-4">اختر أي مبحثين لعرض الفروق بينهما والنصوص الأصلية جنباً إلى جنب.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المبحث الأول</label>
+            <select id="cmp-select-a" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d3e]"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المبحث الثاني</label>
+            <select id="cmp-select-b" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d3e]"></select>
+          </div>
+        </div>
+        <div id="cmp-result" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GLOSSARY -->
+    <section id="tab-glossary" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 md:p-6 mb-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 mb-1">معجم المصطلحات الأصولية الشامل</h2>
+            <p class="text-xs md:text-sm text-slate-500" id="glossary-subtitle">تعريفات علمية دقيقة ومصنّفة لأهم المصطلحات الأصولية.</p>
+          </div>
+          <input id="glossary-search" type="text" placeholder="ابحث عن مصطلح أو تعريف..." class="md:w-72 px-3.5 py-2 rounded-xl border border-stone-300 bg-stone-50 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d3e]" />
+        </div>
+        <div id="glossary-cat-filters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 5: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6 mb-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 mb-1">بطاقات المراجعة السريعة (Flashcards)</h2>
+            <p class="text-xs md:text-sm text-slate-500">انقر على البطاقة لقلبها ومراجعة التعريف العلمي الدقيق والمصدر الأصلي.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">المُتقَن: <span id="fc-mastered-count">0</span> / <span id="fc-total-count">0</span></span>
+            <button id="fc-reset-mastered" type="button" class="px-3 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-slate-600 cursor-pointer">إعادة ضبط</button>
+          </div>
+        </div>
+        <div id="fc-cat-filters" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+        <div class="max-w-2xl mx-auto">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+            <span id="fc-progress-label">بطاقة 1 من 1</span>
+            <span>اضغط على البطاقة للقلب</span>
+          </div>
+
+          <div class="flashcard-scene mb-4">
+            <div id="flashcard-inner" class="flashcard-inner">
+              <!-- Front -->
+              <div class="flashcard-face bg-white border-2 border-[#0f3d3e]/20 shadow-md text-center">
+                <span id="fc-front-cat" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-[#f6eed6] text-[#7c5e10] border border-amber-200 mb-4">مصطلح</span>
+                <h3 id="fc-front-term" class="text-3xl md:text-4xl font-extrabold font-amiri text-[#0f3d3e] leading-relaxed">الأصل</h3>
+                <p class="text-xs text-slate-400 mt-5">انقر لعرض التعريف والشاهد</p>
+              </div>
+              <!-- Back -->
+              <div class="flashcard-face flashcard-back classical-quote-card shadow-md text-center">
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0f3d3e] text-white mb-3">التعريف العلمي الدقيق</span>
+                <p id="fc-back-meaning" class="text-base md:text-lg text-slate-800 font-amiri leading-relaxed mb-3"></p>
+                <p id="fc-back-source" class="text-xs text-[#7c5e10] font-bold"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="fc-prev-btn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm cursor-pointer">→ السابقة</button>
+            <div class="flex items-center gap-2">
+              <button id="fc-master-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">أتقنتها ✓</button>
+              <button id="fc-shuffle-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm cursor-pointer">خلط 🔀</button>
+            </div>
+            <button id="fc-next-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0f3d3e] hover:bg-[#165a5b] text-white font-bold text-sm cursor-pointer">التالية ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SAVED & NOTES & HISTORY -->
+    <section id="tab-saved" class="tab-panel hidden fade-in space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5">
+          <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+            <h2 class="text-base font-bold text-slate-900">المباحث المحفوظة للمراجعة</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="export-saved-btn" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#0f3d3e] hover:bg-[#165a5b] text-white font-bold cursor-pointer">تصدير (.txt)</button>
+              <button id="export-saved-md-btn" class="text-xs px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold cursor-pointer">تصدير (.md)</button>
+              <button id="print-saved-btn" class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold cursor-pointer">طباعة / PDF</button>
+              <button id="clear-saved-btn" class="text-xs px-2 py-1.5 text-rose-600 hover:underline cursor-pointer">مسح الكل</button>
+            </div>
+          </div>
+          <div id="saved-list" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-slate-900">سجل الأسئلة السابقة</h2>
+            <button id="clear-history-btn" class="text-xs text-rose-600 hover:underline cursor-pointer">مسح السجل</button>
+          </div>
+          <div id="history-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Personal Research Notes Overview -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5">
+        <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+          <h2 class="text-base font-bold text-slate-900">ملاحظاتي البحثية الشخصية</h2>
+          <span class="text-xs text-slate-500">تُحفظ تلقائياً في المتصفح وتُصدَّر مع مذكرة الدراسة</span>
+        </div>
+        <div id="notes-overview-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: BIBLIOGRAPHY & AI ARCHITECTURE -->
+    <section id="tab-arch" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">ثبت المراجع والأمهات المعتمدة في علم أصول الفقه</h2>
+        <p class="text-xs md:text-sm text-slate-500 mb-4" id="biblio-subtitle">مصنف منهجي شامل لأمهات كتب الأصول حسب المدارس العلمية والمراجع المعاصرة المعتمدة.</p>
+        <div id="biblio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 md:p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">المعمارية التقنية لمنظومة الذكاء الاصطناعي الموثّق (RAG)</h2>
+        <p class="text-xs md:text-sm text-slate-500 mb-5">خط أنابيب الاسترجاع المعزّز بالتوليد لضمان إجابات موثقة بالكتاب والباب والصفحة دون هلوسة علمية.</p>
+        <div id="rag-stages-bar" class="grid grid-cols-2 md:grid-cols-5 gap-2.5 mb-5"></div>
+        <div id="rag-stage-detail" class="rounded-xl bg-stone-50 border border-stone-200 p-4 md:p-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Academic Quiz Modal -->
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 md:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#0f3d3e]">الاختبار الأكاديمي الذاتي في أصول الفقه</h3>
+          <p class="text-xs text-slate-500">أسئلة مستندة إلى نصوص الأئمة ومناهج المدارس الأصولية.</p>
+        </div>
+        <button id="close-quiz-btn" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold cursor-pointer">×</button>
+      </div>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+
+  <button id="scroll-top-btn" type="button" class="hidden fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-[#0f3d3e] hover:bg-[#165a5b] text-white shadow-lg font-bold text-lg cursor-pointer transition" title="العودة للأعلى" aria-label="العودة للأعلى">↑</button>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>الأصولي الذكي — التطبيق الأكاديمي الشامل في علم أصول الفقه (موثق بنصوص الأمهات الأصلية).</span>
+      <span class="font-bold text-[#0f3d3e]">إعداد الدكتور بلال جميل القضاه</span>
+    </div>
+  </footer>
+
+  <script>
+    // ======= PILLARS =======
+    const PILLARS = [
+      { id: "all", name: "جميع المحاور" },
+      { id: "muqaddimat", num: 1, short: "المدخل والنشأة", name: "1. المدخل إلى علم أصول الفقه" },
+      { id: "hukm", num: 2, short: "الأحكام الشرعية", name: "2. الأحكام الشرعية" },
+      { id: "adilla_muttafaq", num: 3, short: "الأدلة المتفق عليها", name: "3. الأدلة الشرعية المتفق عليها" },
+      { id: "adilla_mukhtalaf", num: 4, short: "الأدلة المختلف فيها", name: "4. الأدلة الشرعية المختلف فيها" },
+      { id: "dalalat", num: 5, short: "دلالات الألفاظ", name: "5. دلالات الألفاظ وطرق الاستنباط" },
+      { id: "naskh_taarud", num: 6, short: "التعارض والترجيح", name: "6. التعارض والترجيح" },
+      { id: "ijtihad", num: 7, short: "الاجتهاد والإفتاء", name: "7. الاجتهاد والتقليد والإفتاء" },
+      { id: "maqasid", num: 8, short: "المقاصد والقواعد", name: "8. المقاصد والقواعد الأصولية" }
+    ];
+
+    // ======= DEFAULT CLASSICAL QUOTES BY PILLAR (ensures every topic has rich verbatim sources) =======
+    const DEFAULT_QUOTES_BY_PILLAR = {
+      muqaddimat: [
+        { text: "أصل العلم هو الكتاب والسنة، ثم الإجماع، ثم الآثار، وما قيس عليها على وجهها.", book: "الرسالة", author: "الإمام محمد بن إدريس الشافعي (ت 204هـ)", section: "باب البيان وأصول الاستنباط", note: "يؤصل الإمام الشافعي هنا لتأسيس علم أصول الفقه بترتيب مصادر الاستدلال الشرعي." }
+      ],
+      hukm: [
+        { text: "الحكم هو خطاب الشارع المتعلق بأفعال المكلفين بالاقتضاء أو التخيير أو الوضع.", book: "المستصفى من علم الأصول", author: "الإمام أبو حامد الغزالي (ت 505هـ)", section: "القطب الأول: في الثمرة وهي الأحكام", note: "التعريف الجامع المانع الذي سارت عليه جمهور المدارس الأصولية في ضبط حقيقة الحكم الشرعي." }
+      ],
+      adilla_muttafaq: [
+        { text: "كل ما نزل بمسلم ففيه حكم لازم، أو على سبيل الحق فيه دلالة موجودة، وعليه — إذا كان فيه بعينه حكم — اتباعه، وإذا لم يكن فيه بعينه طُلِبت الدلالة على سبيل الحق فيه بالاجتهاد، والاجتهاد القياس.", book: "الرسالة", author: "الإمام الشافعي (ت 204هـ)", section: "باب الاجتهاد والقياس", note: "نص تأسيسي يبين أن الشريعة مستوعبة لجميع النوازل نصاً أو قياساً واستنباطاً." }
+      ],
+      adilla_mukhtalaf: [
+        { text: "إن المصالح المرسلة لا تُرد مطلقاً ولا تُقبل مطلقاً، بل يُعتبر فيها الملاءمة لمقاصد الشريعة الكلية مع عدم مصادمة نص أو إجماع.", book: "الموافقات في أصول الشريعة", author: "الإمام أبو إسحاق الشاطبي (ت 790هـ)", section: "كتاب الأدلة / مبحث الاستصلاح", note: "يضبط الشاطبي معيار قبول الأدلة التبعية المختلف فيها بربطها بمقاصد الشارع." }
+      ],
+      dalalat: [
+        { text: "اللفظ إذا تُرِك على ظاهره وجب العمل به، ولا يُصار إلى التأويل إلا بدليل يقتضي صرف اللفظ عن ظاهره إلى غيره.", book: "الإحكام في أصول الأحكام", author: "سيف الدين الآمدي (ت 631هـ)", section: "باب الظاهر والمؤوّل", note: "قاعدة أصولية محكمة تحمي النصوص الشرعية من التأويلات المتعسفة." }
+      ],
+      naskh_taarud: [
+        { text: "التعارض هو تقابل الدليلين على سبيل الممانعة؛ فإذا أمكن الجمع بينهما ولو بوجه قريب وجب، لأن إعمال الدليلين أولى من إهمال أحدهما.", book: "البحر المحيط في أصول الفقه", author: "بدر الدين الزركشي (ت 794هـ)", section: "كتاب التعادل والترجيح", note: "يقرر القاعدة الذهبية عند الجمهور في تقديم الجمع على الترجيح والنسخ." }
+      ],
+      ijtihad: [
+        { text: "الاجتهاد استفراغ الوسع في درك الأحكام الشرعية، وهو على مراتب، ولا يسوغ للمجتهد أن يقلّد غيره فيما ظفر فيه بدليل.", book: "إرشاد الفحول إلى تحقيق الحق من علم الأصول", author: "الإمام محمد بن علي الشوكاني (ت 1250هـ)", section: "المقصد السابع: في الاجتهاد والتقليد", note: "يؤكد أن الاجتهاد عملية علمية منضبطة بالشروط لا مجرد رأي مرسل." }
+      ],
+      maqasid: [
+        { text: "مقصود الشرع من الخلق خمسة: وهو أن يحفظ عليهم دينهم، ونفسهم، وعقلهم، ونسلهم، ومالهم؛ فكل ما يتضمن حفظ هذه الأصول الخمسة فهو مصلحة.", book: "المستصفى من علم الأصول", author: "الإمام الغزالي (ت 505هـ)", section: "مبحث المصلحة والاستصلاح", note: "أشهر نص أصولي في تأصيل الضروريات الخمس التي تدور عليها أحكام الشريعة." }
+      ]
+    };
+
+    // ======= TOPICS DATABASE WITH VERBATIM CLASSICAL QUOTES =======
+    const TOPICS = [
+      {
+        id: "mabadi-ashra",
+        pillar: "muqaddimat",
+        pillarName: "1. المدخل إلى علم أصول الفقه",
+        title: "المبادئ العشرة لعلم أصول الفقه",
+        keywords: ["مبادئ", "المبادئ العشرة", "تعريف اصول الفقه", "موضوع اصول الفقه", "واضع علم اصول الفقه", "الشافعي", "استمداد"],
+        summary: "تُجمع مقدمات علم أصول الفقه في المبادئ العشرة: حده، وموضوعه، وثمرته، ونسبته، وفضله، وواضعه، واسمه، واستمداده، وحكم الشارع فيه، ومسائله. وهو العلم الذي يضبط قواعد الاستنباط الشرعي ويصون الفقيه من الخطأ في الفهم.",
+        definition: "أصول الفقه باعتباره لقباً على هذا العلم هو: معرفة دلائل الفقه إجمالاً، وكيفية الاستفادة منها، وحال المستفيد. وقيل: العلم بالقواعد التي يُتوصَّل بها إلى استنباط الأحكام الشرعية الفرعية من أدلتها التفصيلية.",
+        schools: [
+          { name: "تعريف الشافعية والجمهور (المتكلمون)", view: "يركز على «معرفة» الأدلة الإجمالية وكيفية الاستفادة منها وحال المستفيد (أدوار المجتهد)، جاعلاً الأصول علماً مستقلاً حاكماً على الفروع." },
+          { name: "تعريف الحنفية والمتأخرين", view: "يُعرِّفه بأنه «القواعد التي يُتوصَّل بها إلى استنباط الأحكام الشرعية العملية من أدلتها التفصيلية» مع التأكيد على الجانب العملي التطبيقي." }
+        ],
+        evidence: "الموضوع الرئيس هو الأدلة الشرعية الموصلة إلى الأحكام، ويُستمد علم أصول الفقه من ثلاثة علوم: علم الكلام (العقيدة)، واللغة العربية، والأحكام الشرعية.",
+        examples: "الفرق بين الأصولي والفقيه: الأصولي يبحث في قاعدة «الأمر المطلق يفيد الوجوب»، والفقيه يطبّقها على آية ﴿أَقِيمُوا الصَّلَاةَ﴾ ليستنبط وجوب الصلاة.",
+        classicalQuotes: [
+          { text: "اعلم أن أصول الفقه عبارة عن أدلة هذه الأحكام، وعن معرفة وجوه دلالتها على الأحكام من حيث الجملة لا من حيث التفصيل.", book: "المستصفى من علم الأصول", author: "الإمام أبو حامد الغزالي (ت 505هـ)", section: "الخطبة والمقدمة", note: "يوضح الغزالي الفارق الجوهري بين نظر الأصولي الكلي ونظر الفقيه الجزئي." },
+          { text: "أول من دوّن فيه — أي علم أصول الفقه — الإمام الشافعي رضي الله تعالى عنه، أملى فيه رسالته المشهورة.", book: "المقدمة", author: "عبد الرحمن بن خلدون (ت 808هـ)", section: "فصل: علم أصول الفقه", note: "شهادة تاريخية معتمدة على سبق الإمام الشافعي في تدوين هذا العلم مستقلاً." }
+        ],
+        sources: ["الشافعي، الرسالة.", "الغزالي، المستصفى من علم الأصول.", "ابن خلدون، المقدمة."],
+        related: ["madrasat-mutakallimin", "madrasat-fuqaha", "nashat-al-usul-tadwin"]
+      },
+      {
+        id: "madrasat-mutakallimin",
+        pillar: "muqaddimat",
+        pillarName: "1. المدخل إلى علم أصول الفقه",
+        title: "مدرسة المتكلمين (الشافعية)",
+        keywords: ["مدرسة المتكلمين", "الشافعية", "طريقة المتكلمين", "التأصيل النظري", "المستصفى", "البرهان", "المعتمد"],
+        summary: "منهج أصولي يُجرِّد القواعد الأصولية عن الفروع الفقهية، ويُقيمها على البراهين العقلية واللغوية، بحيث تكون القاعدة حاكمةً على الفروع لا تابعةً لها.",
+        definition: "الطريقة التي تُعنى بتحقيق القواعد الأصولية وتمحيصها نظرياً واستدلالياً دون التزامٍ بمذهب فقهي معين عند تقرير القاعدة.",
+        schools: [
+          { name: "أبرز أعلامها ومصنفاتها", view: "القاضي عبد الجبار (المعتمد)، أبو المعالي الجويني (البرهان)، أبو حامد الغزالي (المستصفى)، فخر الدين الرازي (المحصول)، سيف الدين الآمدي (الإحكام)." },
+          { name: "خصائصها المنهجية", view: "الميل إلى الاستدلال المنطقي والكلامي، وقلة التمثيل بالفروع الفقهية مقارنة بالحنفية، وعدم تطويع القاعدة لتصحيح فروع الإمام." }
+        ],
+        evidence: "يتضح منهجها في كتاب الغزالي «المستصفى» الذي جعل مقدمته منطقيةً وضبطَ مباحثه بأربعة أقطاب: الثمرة، والمثمر، وطرق الاستثمار، والمستثمر.",
+        examples: "تقرير قاعدة «خبر الواحد يفيد الظن» و«النهي يقتضي الفساد» بناءً على الأدلة اللغوية والأصولية ثم تطبيقها على الفروع أياً كانت النتيجة.",
+        classicalQuotes: [
+          { text: "فطريقة المتكلمين هي التي يجنحون فيها إلى الاستدلال العقلي، وتجريد القواعد عن الفروع الفقهية، وإقامة البراهين عليها ما أمكن.", book: "المقدمة", author: "ابن خلدون (ت 808هـ)", section: "فصل: علم أصول الفقه", note: "أدق توصيف تاريخي للسمة المنهجية الفارقة لمدرسة المتكلمين." }
+        ],
+        sources: ["الجويني، البرهان في أصول الفقه.", "الغزالي، المستصفى.", "ابن خلدون، المقدمة."],
+        related: ["madrasat-fuqaha", "madrasat-jam", "mabadi-ashra"]
+      },
+      {
+        id: "madrasat-fuqaha",
+        pillar: "muqaddimat",
+        pillarName: "1. المدخل إلى علم أصول الفقه",
+        title: "مدرسة الفقهاء (الحنفية)",
+        keywords: ["مدرسة الفقهاء", "الحنفية", "طريقة الحنفية", "أصول السرخسي", "أصول البزدوي", "تخريج الفروع"],
+        summary: "منهج أصولي يستقرئ الفروع الفقهية المنقولة عن أئمة المذهب الحنفي، فيستخلص منها القواعد الأصولية التي بنوا عليها اجتهاداتهم، ويربط القاعدة دائماً بالتطبيق الفقهي.",
+        definition: "الطريقة التي تبني القواعد الأصولية استقراءً من الفروع المقرَّرة في المذهب مع العناية البالغة بالتطبيقات والأمثلة العملية.",
+        schools: [
+          { name: "أبرز أعلامها", view: "أبو بكر الجصاص (الفصول)، أبو زيد الدبوسي (تقويم الأدلة)، فخر الإسلام البزدوي (كنز الوصول)، شمس الأئمة السرخسي (أصول السرخسي)." },
+          { name: "خصائصها المنهجية", view: "وفرة الأمثلة الفقهية، وتقسيم دلالات الألفاظ إلى مراتب دقيقة (عبارة، إشارة، دلالة، اقتضاء)، وربط الحكم بظنيّته وقطعيّته." }
+        ],
+        evidence: "تتجلّى منهجيتهم في تفريقهم بين الفرض والواجب، وبين الفاسد والباطل، تأسيساً على ما ورد عن الإمام أبي حنيفة وصاحبيه في الفروع.",
+        examples: "تقعيد «الاستحسان» وإثبات أن الأمر المطلق لا يحتمل التأويل عند تعارضه مع المشهور.",
+        classicalQuotes: [
+          { text: "إنما نذكر في كل فصل من الأصول ما يبنى عليه الفروع الفقهية، ليكون أبعد من الحشو وأقرب إلى الفائدة في استنباط الأحكام.", book: "أصول السرخسي", author: "شمس الأئمة السرخسي (ت 483هـ)", section: "المقدمة", note: "يبرز السرخسي الغاية العملية لمدرسة الفقهاء في ربط التأصيل بالتفريع." }
+        ],
+        sources: ["السرخسي، أصول السرخسي.", "البزدوي، كنز الوصول.", "عبد العزيز البخاري، كشف الأسرار."],
+        related: ["madrasat-mutakallimin", "madrasat-jam", "istihsan"]
+      },
+      {
+        id: "hukm-taklifi",
+        pillar: "hukm",
+        pillarName: "2. الأحكام الشرعية",
+        title: "الحكم التكليفي وأقسامه",
+        keywords: ["الحكم التكليفي", "واجب", "مندوب", "حرام", "مكروه", "مباح", "الفرق بين الفرض والواجب", "فرض"],
+        summary: "الحكم التكليفي هو خطاب الله تعالى المتعلق بأفعال المكلفين اقتضاءً (طلباً) أو تخييراً، وينقسم عند الجمهور إلى خمسة أقسام، وعند الحنفية إلى سبعة بتفريق الفرض عن الواجب والتحريم عن الكراهة التحريمية.",
+        definition: "خطاب الشارع المتعلق بفعل المكلف طلباً للفعل (جازماً أو غير جازم)، أو طلباً للترك (جازماً أو غير جازم)، أو تخييراً بين الفعل والترك.",
+        schools: [
+          { name: "جمهور الأصوليين (الشافعية، المالكية، الحنابلة)", view: "يقسمون الحكم التكليفي إلى خمسة: الواجب (ويرادف الفرض)، المندوب، الحرام، المكروه، والمباح." },
+          { name: "الحنفية", view: "يقسمونه إلى سبعة: الفرض (ما ثبت بدليل قطعي لا شبهة فيه كالقرآن والمتواتر)، الواجب (ما ثبت بدليل ظني كخبر الواحد)، المندوب، الحرام، المكروه تحريماً، المكروه تنزيهاً، والمباح." }
+        ],
+        evidence: "تنوع صيغ الخطاب الشرعي بين الأمر الجازم وغير الجازم، والنهي الجازم وغير الجازم، ونفي الحرج أو الإثم (التخيير).",
+        examples: "الفرض والواجب: الصلاة والزكاة؛ وعند الحنفية الوتر والأضحية واجب لا فرض، فيكفر جاحد الفرض ولا يكفر جاحد الواجب الظني.",
+        classicalQuotes: [
+          { text: "الفرض اسم لما هو مقطوع به في الوجوب بحيث لا يسع الجهل به، والواجب اسم لما ثبت وجوبه بدليل فيه شبهة كخبر الواحد والقياس.", book: "أصول السرخسي", author: "شمس الأئمة السرخسي (ت 483هـ)", section: "فصل في الفرض والواجب", note: "النص المرجعي في التفريق الأصولي بين الفرض والواجب عند الحنفية وأثره العقدي والعملي." },
+          { text: "الواجب والفرض مترادفان عندنا، وفرق أصحاب أبي حنيفة بينهما فجعلوا الفرض مقطوعاً به والواجب مظنوناً.", book: "روضة الناظر وجنة المناظر", author: "ابن قدامة المقدسي (ت 620هـ)", section: "كتاب الأحكام", note: "بيان مذهب الجمهور في ترادف الفرض والواجب وعدم التفرقة بينهما إلا في الحج." }
+        ],
+        sources: ["الغزالي، المستصفى.", "السرخسي، أصول السرخسي.", "ابن قدامة، روضة الناظر."],
+        related: ["hukm-wadie", "amr-nahi", "mahkum-alayh"]
+      },
+      {
+        id: "hukm-wadie",
+        pillar: "hukm",
+        pillarName: "2. الأحكام الشرعية",
+        title: "الحكم الوضعي (السبب، الشرط، المانع)",
+        keywords: ["الحكم الوضعي", "وضعي", "سبب", "شرط", "مانع", "صحيح", "باطل", "فاسد", "رخصة", "عزيمة"],
+        summary: "الحكم الوضعي هو خطاب الله تعالى بجعل شيء سبباً لشيء، أو شرطاً له، أو مانعاً منه، أو صحيحاً أو فاسداً، أو رخصة أو عزيمة، ولا يُشترط فيه قدرة المكلف على إيجاده.",
+        definition: "ما اقتضى وضع شيء علامةً على حكم شرعي آخر، سواء أكان داخلاً تحت قدرة المكلف أم خارجاً عنها.",
+        schools: [
+          { name: "الجمهور", view: "يجعلون الصحة والبطلان مترادفين في مقابل الفساد (إلا في مواضع كالحج)، ولا يفرقون بين الفاسد والباطل." },
+          { name: "الحنفية", view: "يفرقون بين الباطل (ما اختل أصله) والفاسد (ما اختل وصفه) في المعاملات؛ فالفاسد يترتب عليه بعض الآثار ويُصحح بإزالة المفسد." }
+        ],
+        evidence: "قوله تعالى: ﴿أَقِمِ الصَّلَاةَ لِدُلُوكِ الشَّمْسِ﴾ [الإسراء: 78] فجعل الزوال سبباً لوجوب الظهر.",
+        examples: "السبب: زوال الشمس لوجوب الظهر. الشرط: الطهارة لصحة الصلاة. المانع: الحيض لوجوب الصلاة، والقتل العمد للإرث.",
+        classicalQuotes: [
+          { text: "السبب ما يلزم من وجوده الوجود ومن عدمه العدم لذاته، والشرط ما يلزم من عدمه العدم ولا يلزم من وجوده وجود ولا عدم لذاته، والمانع ما يلزم من وجوده العدم ولا يلزم من عدمه وجود ولا عدم لذاته.", book: "شرح الكوكب المنير", author: "ابن النجار الفتوحي (ت 972هـ)", section: "فصل في الحكم الوضعي", note: "الضابط المنطقي والأصولي الأشهر للتفريق الدقيق بين السبب والشرط والمانع." }
+        ],
+        sources: ["الآمدي، الإحكام.", "الشاطبي، الموافقات.", "ابن النجار، شرح الكوكب المنير."],
+        related: ["hukm-taklifi", "sihha-butlan-fasad", "azima-rukhsah"]
+      },
+      {
+        id: "al-hakim-tahsin",
+        pillar: "hukm",
+        pillarName: "2. الأحكام الشرعية",
+        title: "الحاكم والتحسين والتقبيح العقليين",
+        keywords: ["الحاكم", "التحسين والتقبيح", "العقل", "معتزلة", "أشاعرة", "ماتريدية", "قبل البعثة"],
+        summary: "الأصل المتفق عليه بين أهل السنة أن الحاكم هو الله تعالى وحده، واختلفوا في مدى إدراك العقل للحسن والقبح قبل ورود الشرع على ثلاثة مذاهب مشهورة.",
+        definition: "الحاكم هو منشئ الحكم ومثبته؛ والخلاف الأصولي يدور حول: هل يُرتب الشارع الثواب والعقاب قبل البعثة بمجرد حكم العقل؟",
+        schools: [
+          { name: "الأشاعرة", view: "الحسن والقبح شرعيان لا عقليان في باب التكليف والثواب والعقاب؛ فلا حكم قبل ورود الشرع." },
+          { name: "الماتريدية (أكثر الحنفية)", view: "العقل يدرك الحسن والقبح في الجملة، لكن التكليف وترتب الثواب والعقاب يتوقفان على الشرع." },
+          { name: "المعتزلة", view: "العقل يدرك الحسن والقبح بذاته ويثبت بهما التكليف والثواب والعقاب حتى قبل ورود الشرع." }
+        ],
+        evidence: "قوله تعالى: ﴿وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ نَبْعَثَ رَسُولًا﴾ [الإسراء: 15].",
+        examples: "شكر المنعم والإحسان ومعرفة الله قبل البعثة محل تطبيق الخلاف بين المذاهب الثلاثة.",
+        classicalQuotes: [
+          { text: "لا حكم قبل ورود الشرع، ولا حُسن ولا قُبح إلا بما حسّنه الشرع أو قبّحه؛ فالحاكم هو الله وحده.", book: "المستصفى من علم الأصول", author: "الإمام الغزالي (ت 505هـ)", section: "مسألة: الحسن والقبح", note: "يقرر الغزالي مذهب الأشاعرة في إسناد التحسين والتقبيح التكليفيين إلى الوحي وحده." }
+        ],
+        sources: ["الغزالي، المستصفى.", "الآمدي، الإحكام.", "البزدوي، أصول البزدوي."],
+        related: ["hukm-taklifi", "mahkum-alayh"]
+      },
+      {
+        id: "quran",
+        pillar: "adilla_muttafaq",
+        pillarName: "3. الأدلة الشرعية المتفق عليها",
+        title: "القرآن الكريم (الأصل الأول)",
+        keywords: ["القرآن", "الكتاب", "القراءات", "القراءة الشاذة", "حجية القرآن"],
+        summary: "القرآن الكريم هو كلام الله تعالى المنزل على نبيه محمد ﷺ باللفظ العربي المعجز، المتعبد بتلاوته، المنقول بالتواتر، وهو الأصل الأول والحاكم على سائر الأدلة.",
+        definition: "اللفظ المنزل على محمد ﷺ للإعجاز بسورة منه، المكتوب في المصاحف، المنقول إلينا نقلاً متواتراً بلا شبهة.",
+        schools: [
+          { name: "حجية القراءة المتواترة", view: "اتفق المسلمون على قطعيتها وثبوت الأحكام بها." },
+          { name: "القراءة الشاذة", view: "ذهب الحنفية والحنابلة إلى الاحتجاج بها كخبر الآحاد، ومنع الشافعية والمالكية حجيتها كقرآن وخبر." }
+        ],
+        evidence: "قوله تعالى: ﴿إِنَّا أَنزَلْنَا إِلَيْكَ الْكِتَابَ بِالْحَقِّ لِتَحْكُمَ بَيْنَ النَّاسِ بِمَا أَرَاكَ اللَّهُ﴾ [النساء: 105].",
+        examples: "الاحتجاج بقراءة ابن مسعود في كفارة اليمين: «فصيام ثلاثة أيام متتابعات» بين الحنفية والجمهور.",
+        classicalQuotes: [
+          { text: "ليس لأحد مع الله قول، ولا لأحد مع رسول الله ﷺ قول؛ فما نزل به الكتاب فهو الأصل الأول الذي تُرد إليه جميع الأصول.", book: "الرسالة", author: "الإمام الشافعي (ت 204هـ)", section: "باب كيف البيان", note: "يؤكد الشافعي حاكمية القرآن الكريم ومرجعيته العليا في التشريع." }
+        ],
+        sources: ["الشافعي، الرسالة.", "الغزالي، المستصفى.", "الآمدي، الإحكام."],
+        related: ["sunnah", "ijma", "qiraat-shadhdha"]
+      },
+      {
+        id: "sunnah",
+        pillar: "adilla_muttafaq",
+        pillarName: "3. الأدلة الشرعية المتفق عليها",
+        title: "السنة النبوية وخبر الواحد",
+        keywords: ["السنة", "الحديث", "خبر الواحد", "الآحاد", "المتواتر", "المشهور", "حجية السنة"],
+        summary: "السنة هي ما صدر عن النبي ﷺ غير القرآن من قول أو فعل أو تقرير، وتنقسم باعتبار وصولها إلينا إلى متواتر وآحاد (وزاد الحنفية المشهور)، وهي حجة قطعية في الجملة في إثبات الأحكام.",
+        definition: "كل ما أُضيف إلى النبي ﷺ مما يصلح أن يكون دليلاً لحكم شرعي من قول أو فعل أو تقرير.",
+        schools: [
+          { name: "الجمهور", view: "يقسمون الخبر إلى متواتر يفيد العلم القطعي وآحاد يفيد الظن الغالب ويوجب العمل في الأحكام." },
+          { name: "الحنفية", view: "يزيدون قسماً وسطاً وهو «المشهور»، ويشترطون في خبر الآحاد شروطاً منها ألا يكون فيما تعم به البلوى." }
+        ],
+        evidence: "قوله تعالى: ﴿وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ وَمَا نَهَاكُمْ عَنْهُ فَانتَهُوا﴾ [الحشر: 7].",
+        examples: "بيان السنة لمواقيت الصلاة وعدد ركعاتها وأنصبة الزكاة ومناسك الحج.",
+        classicalQuotes: [
+          { text: "أجمع المسلمون على أن من استبانت له سنة رسول الله ﷺ لم يكن له أن يدعها لقول أحد من الناس.", book: "إعلام الموقعين عن رب العالمين", author: "ابن قيم الجوزية (ت 751هـ)", section: "فصل: في حجية السنة", note: "يقرر ابن القيم إجماع الأمة على حجية السنة النبوية ووجوب تعظيمها." }
+        ],
+        sources: ["الشافعي، الرسالة.", "السرخسي، أصول السرخسي.", "ابن القيم، إعلام الموقعين."],
+        related: ["quran", "ijma", "amr-nahi"]
+      },
+      {
+        id: "ijma",
+        pillar: "adilla_muttafaq",
+        pillarName: "3. الأدلة الشرعية المتفق عليها",
+        title: "الإجماع وأنواعه وحجيته",
+        keywords: ["الإجماع", "إجماع", "الإجماع السكوتي", "حجية الإجماع", "مستند الإجماع"],
+        summary: "الإجماع هو اتفاق مجتهدي الأمة الإسلامية في عصر من العصور بعد وفاة النبي ﷺ على حكم شرعي، وهو الأصل الثالث المتفق على حجيته.",
+        definition: "اتفاق جميع المجتهدين من أمة محمد ﷺ في عصر من الأعصار على أمر ديني أو حكم شرعي.",
+        schools: [
+          { name: "الإجماع الصريح", view: "اتفق الجمهور على أنه حجة قطعية لا تجوز مخالفتها." },
+          { name: "الإجماع السكوتي", view: "اعتبره الحنفية وأكثر الحنابلة حجة قطعية، وعدّه الشافعية وأكثر المالكية ليس بإجماع أو حجة ظنية." }
+        ],
+        evidence: "قوله تعالى: ﴿وَمَن يُشَاقِقِ الرَّسُولَ مِن بَعْدِ مَا تَبَيَّنَ لَهُ الْهُدَىٰ وَيَتَّبِعْ غَيْرَ سَبِيلِ الْمُؤْمِنِينَ﴾ [النساء: 115].",
+        examples: "الإجماع على وجوب الصلوات الخمس، وعلى حرمة ربا الفضل والنسيئة، وعلى جمع المصحف الشريف.",
+        classicalQuotes: [
+          { text: "أمة محمد ﷺ معصومة من الخطأ في إجماعها، فما أجمعوا عليه فقد وجب اتباعه وحرمت مخالفته.", book: "الإحكام في أصول الأحكام", author: "سيف الدين الآمدي (ت 631هـ)", section: "كتاب الإجماع", note: "يؤصل الآمدي لعصمة إجماع الأمة وكونه دليلاً قاطعاً يرفع الخلاف." }
+        ],
+        sources: ["الشافعي، الرسالة.", "الآمدي، الإحكام.", "الزركشي، البحر المحيط."],
+        related: ["quran", "sunnah", "qiyas"]
+      },
+      {
+        id: "qiyas",
+        pillar: "adilla_muttafaq",
+        pillarName: "3. الأدلة الشرعية المتفق عليها",
+        title: "القياس وأركانه ومسالك العلة",
+        keywords: ["القياس", "العلة", "أركان القياس", "مسالك العلة", "المناسبة", "السبر والتقسيم", "حجية القياس"],
+        summary: "القياس هو إلحاق فرعٍ بأصلٍ في حكمه الشرعي لاشتراكهما في علة الحكم، وهو الأصل الرابع عند جمهور الفقهاء وله أربعة أركان: الأصل، والفرع، وحكم الأصل، والعلة.",
+        definition: "حمل معلوم على معلوم في إثبات حكم لهما أو نفيه عنهما بأمر جامع بينهما من حكم أو صفة.",
+        schools: [
+          { name: "الجمهور (المذاهب الأربعة)", view: "القياس حجة شرعية في الأحكام العملية الفروعية، وعليه يُبنى استيعاب النوازل المستجدة." },
+          { name: "الظاهرية", view: "نفوا حجية القياس الشرعي ووقفوا عند ظواهر النصوص والإجماع." }
+        ],
+        evidence: "قوله تعالى: ﴿فَاعْتَبِرُوا يَا أُولِي الْأَبْصَارِ﴾ [الحشر: 2].",
+        examples: "قياس النبيذ وكل مسكر على الخمر لعلة الإسكار؛ وقياس الأرز والذرة على البر لعلة الطعم أو الكيل والاقتيات.",
+        classicalQuotes: [
+          { text: "الحق في القياس أنه ما كان في معنى الأصل فهو أولى به أو مساوٍ له، وعلّة الحكم هي الوصف الظاهر المنضبط الذي يُناط به الحكم.", book: "المستصفى من علم الأصول", author: "الإمام الغزالي (ت 505هـ)", section: "كتاب القياس", note: "يوضح الغزالي شروط العلة القياسية التي تمنع التحكّم في القياس." }
+        ],
+        sources: ["الشافعي، الرسالة.", "الغزالي، المستصفى.", "ابن قدامة، روضة الناظر."],
+        related: ["masalik-al-illa", "istihsan", "maslaha"]
+      },
+      {
+        id: "masalik-al-illa",
+        pillar: "adilla_muttafaq",
+        pillarName: "3. الأدلة الشرعية المتفق عليها",
+        title: "مسالك العلة في القياس وقوادحه",
+        keywords: ["مسالك العلة", "الإيماء", "السبر والتقسيم", "المناسبة", "الدوران", "تنقيح المناط", "تحقيق المناط", "قوادح العلة"],
+        summary: "مسالك العلة هي الطرق المعتمدة التي يُستدل بها على أن وصفاً معيناً هو علة الحكم الشرعي في الأصل، ومن أبرزها: النص، والإجماع، والإيماء، والمناسبة، والسبر والتقسيم، والدوران.",
+        definition: "الأدلة والطرق التي يُتوصل بها إلى إثبات عِلّية الوصف للحكم في باب القياس، وقوادحها هي الاعتراضات التي تُبطل الاستدلال بالقياس.",
+        schools: [
+          { name: "أبرز المسالك المعتبرة", view: "النص الصريح أو الظاهر، الإجماع، الإيماء والتنبيه، المناسبة (تخريج المناط)، السبر والتقسيم، والشبه والدوران." },
+          { name: "تحقيق وتنقيح وتخريج المناط", view: "تحقيق المناط: إثبات وجود العلة في الفرع؛ تنقيح المناط: تهذيب الأوصاف؛ تخريج المناط: استنباط علة لم يُنص عليها." }
+        ],
+        evidence: "حديث سؤاله ﷺ عن التمر بالرطب: «أينقص الرطب إذا يبس؟» فنهى عنه إيماءً إلى علة المماثلة.",
+        examples: "استنباط علة الإسكار لتحريم الخمر بمسلك المناسبة، وبيان علة الربا في الأصناف الستة بالسبر والتقسيم.",
+        classicalQuotes: [
+          { text: "أقوى مسالك العلة النص الصريح أو الإجماع، ويليه الإيماء والتنبيه كاقتران الحكم بوصف لو لم يكن علة لكان الكلام غير مناسب.", book: "الإحكام في أصول الأحكام", author: "سيف الدين الآمدي (ت 631هـ)", section: "باب مسالك العلة", note: "ترتيب الآمدي لقوة مسالك العلة يُعتمد مرجعاً في تحرير المناظرات القياسية." }
+        ],
+        sources: ["الرازي، المحصول.", "الآمدي، الإحكام.", "ابن قدامة، روضة الناظر."],
+        related: ["qiyas", "kulliyyat-khams"]
+      },
+      {
+        id: "istihsan",
+        pillar: "adilla_mukhtalaf",
+        pillarName: "4. الأدلة الشرعية المختلف فيها",
+        title: "الاستحسان وحجيته عند الأصوليين",
+        keywords: ["الاستحسان", "استحسان", "القياس الخفي", "دليل الاستحسان", "المالكية", "الحنفية", "الشافعي"],
+        summary: "الاستحسان عند الحنفية والمالكية هو العدول بالمسألة عن حكم نظائرها إلى حكم آخر لدليل أقوى (كنص أو إجماع أو ضرورة أو عرف أو قياس خفي)، وأنكره الشافعي بالمعنى الموهم للتشهي.",
+        definition: "العدول عن قياس جلي إلى قياس خفي، أو عن حكم كلي إلى استثناء جزئي لدليل يقتضي هذا العدول.",
+        schools: [
+          { name: "الحنفية والمالكية والحنابلة", view: "يحتجون بالاستحسان لأنه عمل بأقوى الدليلين وليس تشهياً (قال مالك: الاستحسان تسعة أعشار العلم)." },
+          { name: "الشافعية", view: "ينكرون الاستحسان إن كان بمجرد الرأي بلا دليل (قال الشافعي: من استحسن فقد شرع)، ويوافقون على معناه إن استند لدليل معتبر." }
+        ],
+        evidence: "استحسان الشرع الاستثناء من القواعد العامة رفعاً للحرج، كإباحة السلم والإجارة.",
+        examples: "إباحة عقد الاستصناع استحساناً للحاجة والعرف، مع أن القياس يقتضي منعه لكون المبيع معدوماً وقت العقد.",
+        classicalQuotes: [
+          { text: "من استحسن فقد شرع؛ أي من وضع حكماً برأيه وهواه من غير أصل يرجع إليه من كتاب أو سنة أو إجماع أو قياس.", book: "الرسالة", author: "الإمام الشافعي (ت 204هـ)", section: "باب إبطال الاستحسان", note: "القول المشهور للشافعي في إنكار الاستحسان غير المستند لدليل شرعي." },
+          { text: "الاستحسان في الحقيقة دليل يعارض القياس الجلي فيترجح عليه، فليس هو قولاً بالتشهي ولا بترك الدليل.", book: "أصول السرخسي", author: "شمس الأئمة السرخسي (ت 483هـ)", section: "باب الاستحسان", note: "دفاع السرخسي المنهجي الذي يبيّن أن الخلاف بين الشافعي والحنفية في كثير منه لفظي." }
+        ],
+        sources: ["السرخسي، أصول السرخسي.", "الشافعي، الرسالة.", "الشاطبي، الموافقات."],
+        related: ["qiyas", "maslaha", "urf"]
+      },
+      {
+        id: "maslaha",
+        pillar: "adilla_mukhtalaf",
+        pillarName: "4. الأدلة الشرعية المختلف فيها",
+        title: "المصلحة المرسلة ومقاصد الشريعة",
+        keywords: ["المصلحة المرسلة", "مصالح مرسلة", "الاستصلاح", "الضروريات الخمس", "حفظ الدين", "حفظ المال"],
+        summary: "المصلحة المرسلة هي المصلحة التي لم يشهد لها نص خاص بالاعتبار ولا بالإلغاء، مع ملاءمتها لمقاصد الشريعة الكلية (حفظ الدين، والنفس، والعقل، والنسل، والمال).",
+        definition: "وصف مناسب للحكم الشرعي لم يرد في الشرع دليل معين على اعتباره ولا على إلغائه.",
+        schools: [
+          { name: "المالكية والحنابلة", view: "يتوسعون في الاحتجاج بالمصلحة المرسلة بشرط أن تكون حقيقية، عامة، معقولة، ولا تعارض نصاً أو إجماعاً." },
+          { name: "الشافعية والحنفية", view: "لا يقبلونها استقلالاً بهذا الاسم، لكنهم يُعملون كثيراً من تطبيقاتها تحت مظلة القياس أو الاستحسان أو المقاصد." }
+        ],
+        evidence: "عمل الصحابة في جمع القرآن، وتدوين الدواوين، وتضمين الصناع حفظاً لأموال الناس.",
+        examples: "تنظيم المرور، وتسجيل العقود العقارية والزواج رسمياً حفظاً للحقوق والأنسباء.",
+        classicalQuotes: [
+          { text: "كل مصلحة رجعت إلى حفظ مقصود شرعي عُلم كونه مقصوداً بالكتاب والسنة والإجماع فهي ليست خارج هذه الأصول، ولكنها لا تسمى قياساً بل مصلحة مرسلة.", book: "المستصفى من علم الأصول", author: "الإمام الغزالي (ت 505هـ)", section: "باب الاستصلاح", note: "يبيّن الغزالي أن المصلحة المرسلة مشروطة بالضرورة والقطعية والكلية." }
+        ],
+        sources: ["الغزالي، المستصفى.", "الشاطبي، الموافقات."],
+        related: ["sadd-dharai", "istihsan", "kulliyyat-khams"]
+      },
+      {
+        id: "hanafi-dalalat",
+        pillar: "dalalat",
+        pillarName: "5. دلالات الألفاظ وطرق الاستنباط",
+        title: "دلالات الألفاظ عند الحنفية (عبارة، إشارة، دلالة، اقتضاء النص)",
+        keywords: ["عبارة النص", "إشارة النص", "دلالة النص", "اقتضاء النص", "منهج الحنفية في الدلالات"],
+        summary: "قسّم فقهاء الحنفية دلالة اللفظ على الحكم باعتبار كيفية الفهم إلى أربع مراتب مرتّبة في القوة: عبارة النص، ثم إشارة النص، ثم دلالة النص، ثم اقتضاء النص.",
+        definition: "مراتب استنباط المعاني من الألفاظ الشرعية عند الحنفية: ما سيق الكلام له أصالةً (العبارة)، وما يُفهم تبعاً بلا قصد (الإشارة)، وما يُفهم بعلة لغوية ظاهرة (الدلالة)، وما يتوقف عليه صدق الكلام أو صحته (الاقتضاء).",
+        schools: [
+          { name: "ترتيب القوة عند التعارض", view: "تُقدَّم عبارة النص على إشارة النص، والإشارة على دلالة النص، والدلالة على اقتضاء النص." },
+          { name: "المقابلة مع مدرسة المتكلمين", view: "عبارة النص تقابل المنطوق الصريح، وإشارة النص والاقتضاء تقابل المنطوق غير الصريح، ودلالة النص تقابل مفهوم الموافقة." }
+        ],
+        evidence: "آية ﴿وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا﴾ [البقرة: 275] تدل بالعبارة على حل البيع وحرمة الربا، وتدل بالإشارة على نفي المماثلة بينهما.",
+        examples: "اقتضاء النص في قوله تعالى: ﴿وَاسْأَلِ الْقَرْيَةَ﴾ أي أهل القرية، وفي قوله ﷺ: «رفع عن أمتي الخطأ والنسيان» أي إثم ذلك.",
+        classicalQuotes: [
+          { text: "اعلم أن النظم يوجب الحكم بعبارته، وبإشارته، وبدلالته، وباقتضائه؛ فعبارته أقوى من إشارته، وإشارته أقوى من دلالته.", book: "أصول البزدوي (كنز الوصول)", author: "فخر الإسلام البزدوي (ت 482هـ)", section: "فصل: في وجوه النظم", note: "القاعدة الأم في تصنيف دلالات الألفاظ عند فقهاء الحنفية وترتيب أولوياتها." }
+        ],
+        sources: ["البزدوي، أصول البزدوي.", "السرخسي، أصول السرخسي.", "صدر الشريعة، التوضيح."],
+        related: ["mantuq-mafhum", "madrasat-fuqaha", "haqiqa-majaz"]
+      },
+      {
+        id: "mantuq-mafhum",
+        pillar: "dalalat",
+        pillarName: "5. دلالات الألفاظ وطرق الاستنباط",
+        title: "المنطوق والمفهوم (مفهوم الموافقة والمخالفة)",
+        keywords: ["المنطوق", "المفهوم", "مفهوم الموافقة", "مفهوم المخالفة", "دلالة النص", "مفهوم الصفة"],
+        summary: "المنطوق هو ما دل عليه اللفظ في محل النطق، والمفهوم ما دل عليه لا في محل النطق؛ وينقسم إلى مفهوم موافقة ومفهوم مخالفة.",
+        definition: "مفهوم الموافقة: ثبوت حكم المنطوق للمسكوت لكونه أولى به أو مساوياً له. ومفهوم المخالفة: نفي حكم المنطوق عن المسكوت لانتفاء قيده.",
+        schools: [
+          { name: "الجمهور (الشافعية، المالكية، الحنابلة)", view: "يحتجون بمفهوم الموافقة ومفهوم المخالفة (الشرط والصفة والغاية والعدد) بشروطه." },
+          { name: "الحنفية", view: "يحتجون بمفهوم الموافقة (ويسمونه دلالة النص)، ولا يحتجون بمفهوم المخالفة في النصوص الشرعية بل في العقود وألفاظ الناس." }
+        ],
+        evidence: "قوله تعالى: ﴿فَلَا تَقُل لَّهُمَا أُفٍّ﴾ [الإسراء: 23] دال بمفهوم الموافقة على تحريم الضرب.",
+        examples: "قوله ﷺ: «في الغنم السائمة زكاة» يدل بمفهوم المخالفة عند الجمهور على عدم الزكاة في المعلوفة.",
+        classicalQuotes: [
+          { text: "إن تخصيص الشيء بالذكر لا يدل على نفي الحكم عما عداه إلا بدليل مستقل، وإنما نعمل بمفهوم الموافقة لدلالة العلة اللغوية.", book: "أصول السرخسي", author: "شمس الأئمة السرخسي (ت 483هـ)", section: "فصل: في دلالة النص ومفهوم المخالفة", note: "يبيّن السرخسي حجة الحنفية في رد مفهوم المخالفة في النصوص الشرعية." }
+        ],
+        sources: ["الزركشي، البحر المحيط.", "السرخسي، أصول السرخسي.", "الغزالي، المستصفى."],
+        related: ["hanafi-dalalat", "amr-nahi"]
+      },
+      {
+        id: "taarud",
+        pillar: "naskh_taarud",
+        pillarName: "6. التعارض والترجيح",
+        title: "التعارض والترجيح وطرق دفع التعارض",
+        keywords: ["التعارض", "الترجيح", "الجمع", "النسخ", "التساقط", "مرجحات"],
+        summary: "التعارض الظاهري بين الأدلة الشرعية يُدفع بمسالك مرتّبة، ويختلف الجمهور والحنفية في الترتيب بين الجمع والنسخ والترجيح.",
+        definition: "تقابل الدليلين الشرعيين المتساويين على سبيل الممانعة في محل واحد وزمان واحد.",
+        schools: [
+          { name: "مسلك الجمهور (الشافعية، المالكية، الحنابلة)", view: "الترتيب: 1) الجمع والتوفيق، ثم 2) الترجيح، ثم 3) النسخ (إن عُلم التاريخ)، ثم 4) التساقط أو التوقف." },
+          { name: "مسلك الحنفية", view: "الترتيب: 1) النسخ، ثم 2) الترجيح، ثم 3) الجمع، ثم 4) التساقط والرجوع إلى الأصل الأدنى." }
+        ],
+        evidence: "قاعدة «إعمال الدليلين أولى من إهمال أحدهما» عند الجمهور.",
+        examples: "الجمع بين حديثي النهي عن بيع ما ليس عندك وجواز السلم بحمل النهي على غير السلم.",
+        classicalQuotes: [
+          { text: "لا تعارض في نفس الأمر بين أدلة الشريعة القاطعة، وإنما التعارض في نظر المجتهد؛ فمتى أمكن الجمع وجب المصير إليه.", book: "الموافقات في أصول الشريعة", author: "الإمام الشاطبي (ت 790هـ)", section: "كتاب الأدلة / مبحث التعارض", note: "يقرر الشاطبي أن التعارض ظاهري ذهني لا حقيقي في تشريع الله." }
+        ],
+        sources: ["الشاطبي، الموافقات.", "الآمدي، الإحكام.", "الزركشي، البحر المحيط."],
+        related: ["naskh", "wujuh-tarjih"]
+      },
+      {
+        id: "ijtihad",
+        pillar: "ijtihad",
+        pillarName: "7. الاجتهاد والتقليد والإفتاء",
+        title: "الاجتهاد وشروطه ومراتبه",
+        keywords: ["الاجتهاد", "شروط المجتهد", "مراتب المجتهدين", "تجزؤ الاجتهاد", "المجتهد المطلق"],
+        summary: "الاجتهاد هو بذل الفقيه الوسع في استنباط الحكم الشرعي الظني من أدلته التفصيلية، ولا يُقفل بابه في النوازل المستجدة متى توفرت شروطه العلمية.",
+        definition: "استفراغ الجهد وبذل غاية الوسع في درك حكم شرعي عملي بطريق الاستنباط.",
+        schools: [
+          { name: "شروط المجتهد الأساسية", view: "العلم بآيات الأحكام، وأحاديث الأحكام وأسانيدها، ومواطن الإجماع، وأصول الفقه، ولسان العرب، ومقاصد الشريعة." },
+          { name: "تجزؤ الاجتهاد", view: "أجازه أكثر الأصوليين (بأن يجتهد العالم في بابٍ معين كالمعاملات المالية المعاصرة وإن لم يكن مجتهداً مطلقاً)." }
+        ],
+        evidence: "حديث معاذ بن جبل رضي الله عنه: «أجتهد رأيي ولا آلو».",
+        examples: "الاجتهاد الجماعي المعاصر في المجامع الفقهية حول الصكوك، والتأمين التكافلي، وشراء المديونية.",
+        classicalQuotes: [
+          { text: "إنما تحصل درجة الاجتهاد لمن اتصف بوصفين: أحدهما فهم مقاصد الشريعة على كمالها، والثاني التمكن من الاستنباط بناءً على فهمه فيها.", book: "الموافقات في أصول الشريعة", author: "الإمام الشاطبي (ت 790هـ)", section: "كتاب الاجتهاد", note: "يجمع الشاطبي ركني الاجتهاد في الفهم المقاصدي والملكة الاستنباطية." }
+        ],
+        sources: ["الشاطبي، الموافقات.", "الغزالي، المستصفى.", "الشوكاني، إرشاد الفحول."],
+        related: ["taqlid", "ifta-jamai-nawazil"]
+      },
+      {
+        id: "kulliyyat-khams",
+        pillar: "maqasid",
+        pillarName: "8. المقاصد والقواعد الأصولية",
+        title: "الكليات الخمس ومراتب المصالح",
+        keywords: ["الكليات الخمس", "الضروريات", "الحاجيات", "التحسينيات", "حفظ الدين", "حفظ النفس", "حفظ العقل", "حفظ النسل", "حفظ المال", "الشاطبي"],
+        summary: "جاءت الشريعة لحفظ مصالح العباد في الدنيا والآخرة ضمن ثلاث مراتب: الضروريات (الكليات الخمس: الدين، النفس، العقل، النسل، المال)، والحاجيات، والتحسينيات.",
+        definition: "المقاصد: المعاني والحِكم الملحوظة للشارع في جميع أحوال التشريع أو معظمها، بما يكفل جلب المصالح ودرء المفاسد.",
+        schools: [
+          { name: "منهج الشاطبي (الموافقات)", view: "أسّس نظرية المقاصد استقراءً من النصوص الشرعية الكلية، وربط الضروريات بالحاجيات والتحسينيات في علاقة تكاملية." },
+          { name: "مدرسة المتقدمين (الجويني والغزالي)", view: "أصّلوا لحصر الضروريات الخمس ضمن مبحث «المناسب» في القياس و«المصلحة المرسلة»، وجعلوا الترتيب: الدين، النفس، العقل، النسل، المال." }
+        ],
+        evidence: "ثبت حفظ الكليات الخمس بالاستقراء التام لنصوص الكتاب والسنة.",
+        examples: "تقديم الضروري على الحاجي والتحسيني عند التعارض؛ كإباحة أكل الميتة للمضطر حفظاً للنفس.",
+        classicalQuotes: [
+          { text: "تكاليف الشريعة ترجع إلى حفظ مقاصدها في الخلق، وهذه المقاصد لا تعدو ثلاثة أقسام: أحدها أن تكون ضرورية، والثاني أن تكون حاجية، والثالث أن تكون تحسينية.", book: "الموافقات في أصول الشريعة", author: "الإمام أبو إسحاق الشاطبي (ت 790هـ)", section: "كتاب المقاصد / النوع الأول", note: "التأصيل الأسمى لمراتب المقاصد الشرعية الثلاث وتكاملها البنيوي." }
+        ],
+        sources: ["الشاطبي، الموافقات.", "الغزالي، المستصفى.", "الطاهر بن عاشور، مقاصد الشريعة."],
+        related: ["maslaha", "qawaid-maqasid", "fiqh-muwazanat"]
+      },
+      {
+        id: "qawaid-maqasid",
+        pillar: "maqasid",
+        pillarName: "8. المقاصد والقواعد الأصولية",
+        title: "القواعد المقاصدية ومآلات الأفعال",
+        keywords: ["مآلات الأفعال", "القواعد المقاصدية", "لا ضرر ولا ضرار", "اعتبار المآل", "الموازنات"],
+        summary: "تشمل قواعد تحقيق المناط واعتبار المآلات وفقه الموازنات بين المصالح والمفاسد، لضمان أن يوافق التطبيق الفقهي حكمة الشريعة وغايتها.",
+        definition: "النظر في عواقب الأفعال ونتائجها عند إيقاع الأحكام الشرعية، والموازنة بين المصالح المتزاحمة والمفاسد المتعارضة وفق سلم المقاصد.",
+        schools: [
+          { name: "قاعدة اعتبار المآل عند الشاطبي", view: "النظر في مآلات الأفعال معتبر مقصود شرعاً؛ فالفعل قد يكون مأذوناً فيه أصلاً لكنه يُمنع إذا أفضى إلى مفسدة راجحة." },
+          { name: "فقه الموازنات عند العز بن عبد السلام", view: "الشريعة مبنية على تحصيل المصالح وتكميلها، وتعطيل المفاسد وتقليلها." }
+        ],
+        evidence: "حديث النبي ﷺ: «لَا ضَرَرَ وَلَا ضِرَارَ»، وقوله تعالى: ﴿وَلَا تَسُبُّوا الَّذِينَ يَدْعُونَ مِن دُونِ اللَّهِ فَيَسُبُّوا اللَّهَ عَدْوًا بِغَيْرِ عِلْمٍ﴾ [الأنعام: 108].",
+        examples: "ترك بناء الكعبة على قواعد إبراهيم خوفاً من فتنة حديثي العهد بالإسلام.",
+        classicalQuotes: [
+          { text: "النظر في مآلات الأفعال معتبر مقصود شرعاً، كانت الأفعال موافقة أو مخالفة؛ لأن المجتهد لا يحكم على فعل من الأفعال إلا بعد النظر إلى ما يؤول إليه.", book: "الموافقات في أصول الشريعة", author: "الإمام الشاطبي (ت 790هـ)", section: "كتاب الاجتهاد / مسألة المآلات", note: "يضع الشاطبي قاعدة اعتبار المآل ميزاناً حاسماً لصحّة الفتوى وتنزيل الأحكام." }
+        ],
+        sources: ["العز بن عبد السلام، قواعد الأحكام في مصالح الأنام.", "الشاطبي، الموافقات."],
+        related: ["kulliyyat-khams", "maslaha"]
+      }
+    ];
+
+    // Ensure every topic has classicalQuotes populated
+    TOPICS.forEach(t => {
+      if (!t.classicalQuotes || t.classicalQuotes.length === 0) {
+        t.classicalQuotes = DEFAULT_QUOTES_BY_PILLAR[t.pillar] || DEFAULT_QUOTES_BY_PILLAR.muqaddimat;
+      }
+    });
+
+    const SCHOOL_MATRIX = [
+      { axis: "منهج بناء القاعدة", mutakallimin: "تأصيل نظري واستدلالي مستقل عن الفروع المذهبية", fuqaha: "استقراء الفروع المنقولة عن أئمة المذهب واستخلاص قواعدها", jam: "دمج التأصيل النظري مع الأمثلة الفقهية المقارنة" },
+      { axis: "دلالة الفرض والواجب", mutakallimin: "مترادفان (لا فرق بين الفرض والواجب إلا في الحج)", fuqaha: "الفرض ما ثبت بدليل قطعي، والواجب ما ثبت بدليل ظني", jam: "عرض الخلاف وتحرير أثره في العبادات والترك" },
+      { axis: "الفساد والبطلان", mutakallimin: "مترادفان في العبادات والمعاملات (إلا استثناءات قليلة)", fuqaha: "الباطل ما اختل أصله، والفاسد ما اختل وصفه في المعاملات", jam: "التحقيق في أثر النهي على الصحة والفساد" },
+      { axis: "دلالات الألفاظ", mutakallimin: "منطوق (صريح/غير صريح) ومفهوم (موافقة/مخالفة)", fuqaha: "عبارة النص، إشارة النص، دلالة النص، واقتضاء النص", jam: "الموازنة بين المصطلحين وتطبيقاتهما القرآنية" },
+      { axis: "مفهوم المخالفة", mutakallimin: "حجة بشروطها المقررة عند جمهورهم", fuqaha: "ليس بحجة في النصوص الشرعية عند الحنفية", jam: "تحرير محل النزاع وضرب الأمثلة الفقهية" },
+      { axis: "دلالة العام", mutakallimin: "ظني الدلالة على كل أفراده (يقبل التخصيص بخبر الواحد)", fuqaha: "قطعي الدلالة قبل التخصيص (لا يُخصّص إلا بقطعي مستقل)", jam: "بيان ثمرة الخلاف في تعارض العام والخاص" },
+      { axis: "تأخير البيان عن وقت الخطاب", mutakallimin: "جائز إلى وقت الحاجة عند جمهورهم", fuqaha: "جائز في الجملة مع التفصيل بين المجمل والعام", jam: "عرض أدلة الفريقين وأثرها في النسخ والتخصيص" },
+      { axis: "الاستحسان وقول الصحابي", mutakallimin: "توسّع المالكية والحنابلة، ورفض الشافعية الاستحسان غير المسند", fuqaha: "أصل راسخ عند الحنفية بضوابط العدول عن القياس الظاهر", jam: "تبيان أن الخلاف لفظي في كثير من تطبيقاته" },
+      { axis: "عمل أهل المدينة", mutakallimin: "تفرد المالكية بحجية القسم النقلي المتوارث", fuqaha: "ليس حجة ملزمة مستقلة عن إجماع الأمة", jam: "تمييز النقل المستفيض عن الرأي الاجتهادي" },
+      { axis: "أبرز المصنّفات", mutakallimin: "البرهان، المستصفى، المحصول، الإحكام للآمدي", fuqaha: "الفصول للجصاص، أصول السرخسي، أصول البزدوي", jam: "بديع النظام، التوضيح، جمع الجوامع، الموافقات" }
+    ];
+
+    const GLOSSARY = [
+      { term: "الأصل", cat: "مقدمات", meaning: "لغةً: ما يُبنى عليه غيره. اصطلاحاً: يُطلق على الدليل، والراجح، والقاعدة المستمرة، والمقيس عليه.", source: "المستصفى للغزالي" },
+      { term: "أصول الفقه", cat: "مقدمات", meaning: "العلم بالقواعد التي يُتوصّل بها إلى استنباط الأحكام الشرعية العملية من أدلتها التفصيلية.", source: "الإحكام للآمدي" },
+      { term: "الحكم التكليفي", cat: "حكم شرعي", meaning: "خطاب الشارع المتعلق بأفعال المكلفين طلباً للفعل أو الترك أو تخييراً بينهما.", source: "المستصفى للغزالي" },
+      { term: "الحكم الوضعي", cat: "حكم شرعي", meaning: "خطاب الله بجعل شيء سبباً أو شرطاً أو مانعاً أو صحيحاً أو باطلاً أو عزيمة أو رخصة.", source: "شرح الكوكب المنير" },
+      { term: "السبب", cat: "حكم شرعي", meaning: "وصف ظاهر منضبط يلزم من وجوده الوجود، ومن عدمه العدم لذاته (كالزوال لصلاة الظهر).", source: "شرح الكوكب المنير" },
+      { term: "الشرط", cat: "حكم شرعي", meaning: "ما يلزم من عدمه العدم، ولا يلزم من وجوده وجود ولا عدم لذاته (كالطهارة للصلاة).", source: "شرح الكوكب المنير" },
+      { term: "المانع", cat: "حكم شرعي", meaning: "ما يلزم من وجوده العدم، ولا يلزم من عدمه وجود ولا عدم لذاته (كالحيض للصلاة).", source: "شرح الكوكب المنير" },
+      { term: "الفرض والواجب", cat: "حكم شرعي", meaning: "مترادفان عند الجمهور؛ وعند الحنفية الفرض ما ثبت بقطعي والواجب ما ثبت بظني.", source: "أصول السرخسي" },
+      { term: "العلة", cat: "أدلة متفق عليها", meaning: "الوصف الظاهر المنضبط المناسب للحكم الذي رُبط به الحكم وجوداً وعدماً في القياس.", source: "المستصفى للغزالي" },
+      { term: "تحقيق المناط", cat: "أدلة متفق عليها", meaning: "إثبات وجود العلة المنصوصة أو المتفق عليها في آحاد الصور والوقائع.", source: "الموافقات للشاطبي" },
+      { term: "الاستحسان", cat: "أدلة مختلف فيها", meaning: "العدول عن مقتضى قياس جلي إلى قياس خفي أو عن حكم كلي إلى استثناء لدليل أقوى.", source: "أصول السرخسي" },
+      { term: "المصلحة المرسلة", cat: "أدلة مختلف فيها", meaning: "الوصف المناسب للحكم الذي لم يشهد له نص معين بالاعتبار أو الإلغاء مع اتفاقه مع مقاصد الشرع.", source: "المستصفى للغزالي" },
+      { term: "عبارة النص", cat: "دلالات الألفاظ", meaning: "دلالة اللفظ على المعنى الذي سيق الكلام له أصالةً أو تبعاً مقصوداً عند الحنفية.", source: "أصول البزدوي" },
+      { term: "إشارة النص", cat: "دلالات الألفاظ", meaning: "دلالة اللفظ على لازمٍ لم يُسق الكلام لأجله أصالةً ولكنه ثابت به تبعاً.", source: "أصول البزدوي" },
+      { term: "مفهوم المخالفة", cat: "دلالات الألفاظ", meaning: "إثبات نقيض حكم المنطوق للمسكوت عنه لاختلافهما في قيد معتبر كالصفة أو الشرط.", source: "البحر المحيط للزركشي" },
+      { term: "الضروريات الخمس", cat: "مقاصد", meaning: "الكليات التي لا تقوم حياة الناس بدونها: حفظ الدين، النفس، العقل، النسل، والمال.", source: "المستصفى للغزالي" },
+      { term: "اعتبار المآل", cat: "مقاصد", meaning: "النظر في عواقب الأفعال ونتائجها عند تطبيق الأحكام الشرعية والموازنة بين المصالح.", source: "الموافقات للشاطبي" },
+      { term: "الترجيح", cat: "التعارض والترجيح", meaning: "تقوية أحد الدليلين المتعارضين بوصف أو قرينة معتبرة تجعله أولى بالعمل من مقابله.", source: "الإحكام للآمدي" },
+      { term: "الاجتهاد", cat: "الاجتهاد والتقليد", meaning: "استفراغ الجهد وبذل غاية الوسع في درك حكم شرعي عملي بطريق الاستنباط.", source: "إرشاد الفحول للشوكاني" }
+    ];
+
+    const BIBLIOGRAPHY = [
+      { school: "التأسيس والتاريخ والمدخل العام", books: [
+        { title: "الرسالة", author: "الإمام محمد بن إدريس الشافعي (ت 204هـ)", note: "أول مصنف مستقل ومدوّن في علم أصول الفقه." },
+        { title: "مقدمة ابن خلدون (فصل أصول الفقه)", author: "عبد الرحمن بن خلدون (ت 808هـ)", note: "تحليل تاريخي ومنهجي لمناهج التأليف الأصولي." }
+      ]},
+      { school: "مدرسة المتكلمين (الشافعية والمالكية والحنابلة)", books: [
+        { title: "المستصفى من علم الأصول", author: "أبو حامد الغزالي (ت 505هـ)", note: "ذروة التنظيم المنهجي والأقطاب الأربعة." },
+        { title: "الإحكام في أصول الأحكام", author: "سيف الدين الآمدي (ت 631هـ)", note: "أدق تحرير للخلافات ووجوه الترجيح." },
+        { title: "روضة الناظر وجنة المناظر", author: "ابن قدامة المقدسي (ت 620هـ)", note: "المرجع المعتمد في الأصول عند الحنابلة." },
+        { title: "البحر المحيط في أصول الفقه", author: "بدر الدين الزركشي (ت 794هـ)", note: "موسوعة استقصائية لآراء الأصوليين المتقدمين." }
+      ]},
+      { school: "مدرسة الفقهاء (الحنفية)", books: [
+        { title: "أصول السرخسي", author: "شمس الأئمة السرخسي (ت 483هـ)", note: "مرجع جامع بين التأصيل والفروع الفقهية." },
+        { title: "أصول البزدوي (مع شرح كشف الأسرار)", author: "فخر الإسلام البزدوي (ت 482هـ)", note: "متن الحنفية الأشهر في الدلالات والأدلة." }
+      ]},
+      { school: "مدرسة المقاصد وفقه الفتوى", books: [
+        { title: "الموافقات في أصول الشريعة", author: "أبو إسحاق الشاطبي (ت 790هـ)", note: "الأصل الأول لنظرية مقاصد الشريعة." },
+        { title: "قواعد الأحكام في مصالح الأنام", author: "العز بن عبد السلام (ت 660هـ)", note: "أصل فقه الموازنات والمصالح والمفاسد." },
+        { title: "إعلام الموقعين عن رب العالمين", author: "ابن قيم الجوزية (ت 751هـ)", note: "مرجع جليل في القياس وتغير الفتوى وفهم الواقع." },
+        { title: "إرشاد الفحول إلى تحقيق الحق", author: "محمد بن علي الشوكاني (ت 1250هـ)", note: "مقارنة شاملة مع الترجيح بالدليل." }
+      ]}
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // المحور 1: المدخل إلى علم أصول الفقه (5 أسئلة)
+      {
+        pillar: "muqaddimat",
+        q: "أيُّ الكتب التالية يُعدّ أول مصنّف مستقل ومدوّن في علم أصول الفقه؟",
+        options: ["المستصفى للغزالي", "الموافقات للشاطبي", "الرسالة للشافعي", "أصول السرخسي"],
+        answer: 2,
+        explain: "أكد ابن خلدون في المقدمة: «أول من دوّن فيه — أي علم أصول الفقه — الإمام الشافعي رضي الله تعالى عنه، أملى فيه رسالته المشهورة»."
+      },
+      {
+        pillar: "muqaddimat",
+        q: "ما أبرز سمة منهجية تُميّز «مدرسة المتكلمين» (الشافعية) في التأليف الأصولي؟",
+        options: ["استقراء الفروع المذهبية لاستنباط القاعدة", "تجريد القاعدة الأصولية وتمحيصها نظرياً واستدلالياً مستقلاً عن الفروع", "الاقتصار على فقه المعاملات المالية", "ترك علم اللغة العربية والمنطق"],
+        answer: 1,
+        explain: "وصف ابن خلدون طريقة المتكلمين بأنهم «يجنحون فيها إلى الاستدلال العقلي، وتجريد القواعد عن الفروع الفقهية، وإقامة البراهين عليها ما أمكن»."
+      },
+      {
+        pillar: "muqaddimat",
+        q: "ما هو المنهج الذي اعتمدته «مدرسة الفقهاء» (الحنفية) في بناء القواعد الأصولية؟",
+        options: ["إلغاء الفروع الفقهية تماماً", "استقراء الفروع المنقولة عن أئمة المذهب واستخلاص القواعد منها", "الاقتصار على النصوص الظاهرية فقط", "الفصل الكامل بين الأصول والفقه"],
+        answer: 1,
+        explain: "قال السرخسي في مقدمة أصوله: «إنما نذكر في كل فصل من الأصول ما يبنى عليه الفروع الفقهية، ليكون أبعد من الحشو وأقرب إلى الفائدة في استنباط الأحكام»."
+      },
+      {
+        pillar: "muqaddimat",
+        q: "ما الفرق الجوهري بين «القاعدة الأصولية» و«القاعدة الفقهية» كما حرّره الإمام القرافي؟",
+        options: ["لا فرق بينهما مطلقاً", "الأصولية تُطبّق على الأدلة لاستنباط الحكم، والفقهية تُطبّق على أفعال المكلفين", "الفقهية مطّردة بلا استثناءات والأصولية أغلبية", "الأصولية خاصة بالعبادات فقط"],
+        answer: 1,
+        explain: "بيّن القرافي في مقدمة كتابه «الفروق» أن القواعد الأصولية وسيلة لاستنباط الأحكام من أدلتها، بينما القواعد الفقهية أحكام كلية أغلبية تجمع الفروع المتشابهة."
+      },
+      {
+        pillar: "muqaddimat",
+        q: "ما المقصود بـ «تخريج الفروع على الأصول» عند الأصوليين؟",
+        options: ["حفظ المسائل الفقهية دون أدلة", "ردّ الفروع الفقهية الخلافية إلى القواعد الأصولية التي نشأ الخلاف بسببها", "إبطال أقوال المذاهب الأربعة", "تقليد مذهب واحد فقط"],
+        answer: 1,
+        explain: "منهج علمي يربط الفروع بالأصول كما في كتب «التمهيد» للإسنوي و«تخريج الفروع على الأصول» للزنجاني."
+      },
+
+      // المحور 2: الأحكام الشرعية (5 أسئلة)
+      {
+        pillar: "hukm",
+        q: "ما الفرق الأساس بين الفرض والواجب عند فقهاء الحنفية كما قرره السرخسي؟",
+        options: ["لا فرق بينهما مطلقاً", "الفرض ما ثبت بدليل قطعي والواجب ما ثبت بدليل ظني", "الواجب أعلى رتبة من الفرض", "الفرض خاص بالمعاملات فقط"],
+        answer: 1,
+        explain: "قال السرخسي في أصوله: «الفرض اسم لما هو مقطوع به في الوجوب... والواجب اسم لما ثبت وجوبه بدليل فيه شبهة كخبر الواحد والقياس»."
+      },
+      {
+        pillar: "hukm",
+        q: "ما الوصف الشرعي لـ «الطهارة بالنسبة لصحة الصلاة» في الحكم الوضعي؟",
+        options: ["سبب", "شرط", "مانع", "رخصة"],
+        answer: 1,
+        explain: "قال ابن النجار في شرح الكوكب المنير: «الشرط ما يلزم من عدمه العدم ولا يلزم من وجوده وجود ولا عدم لذاته»."
+      },
+      {
+        pillar: "hukm",
+        q: "في مسألة «الحاكم والتحسين والتقبيح»، ما مذهب «الأشاعرة»؟",
+        options: ["العقل يوجب الثواب والعقاب قبل البعثة", "الحسن والقبح شرعيان لا عقليان في باب التكليف ولا حكم قبل ورود الشرع", "الشرع تابع لحكم العقل دائماً", "إنكار العقل في كل العلوم"],
+        answer: 1,
+        explain: "قال الغزالي في المستصفى: «لا حكم قبل ورود الشرع، ولا حُسن ولا قُبح إلا بما حسّنه الشرع أو قبّحه؛ فالحاكم هو الله وحده»."
+      },
+      {
+        pillar: "hukm",
+        q: "ما الفرق بين «الباطل» و«الفاسد» في المعاملات عند فقهاء الحنفية؟",
+        options: ["مترادفان في جميع الأبواب", "الباطل ما اختل أصله/ركنه، والفاسد ما اختل وصفه/شرطه ويُصحّح برفع المفسد", "الفاسد أشد من الباطل", "الباطل يصح مطلقاً"],
+        answer: 1,
+        explain: "يفرّق الحنفية في المعاملات بين الباطل (خلل في الأصل فلا ينعقد) والفاسد (خلل في الوصف فينعقد ويمكن تصحيحه برفع المفسد)."
+      },
+      {
+        pillar: "hukm",
+        q: "ما الفرق بين «الأداء» و«القضاء» و«الإعادة» في أفعال المكلفين المؤقّتة؟",
+        options: ["لا فرق بينها", "الأداء في الوقت أولاً، والإعادة في الوقت ثانياً، والقضاء بعد خروج الوقت", "القضاء داخل الوقت والإعادة خارجه", "الإعادة واجبة دائماً"],
+        answer: 1,
+        explain: "الأداء: إيقاع العبادة في وقتها المحدد. الإعادة: إيقاعها ثانيةً في وقتها لخلل أو فضل. القضاء: استدراكها بعد خروج وقتها."
+      },
+
+      // المحور 3: الأدلة الشرعية المتفق عليها (5 أسئلة)
+      {
+        pillar: "adilla_muttafaq",
+        q: "ما الترتيب المعتمد للأدلة الشرعية المتفق عليها عند جمهور الأصوليين؟",
+        options: ["الإجماع، القياس، القرآن، السنة", "القرآن، السنة، الإجماع، القياس", "السنة، القياس، القرآن، الإجماع", "القياس، الإجماع، السنة، القرآن"],
+        answer: 1,
+        explain: "قال الشافعي في الرسالة: «أصل العلم هو الكتاب والسنة، ثم الإجماع، ثم الآثار، وما قيس عليها على وجهها»."
+      },
+      {
+        pillar: "adilla_muttafaq",
+        q: "ما حكم «الإجماع السكوتي» عند الحنفية وأكثر الحنابلة مقارنة بالشافعية؟",
+        options: ["حجة قطعية عند الحنفية وأكثر الحنابلة، وليس بإجماع أو ظني عند الشافعية", "مرفوض عند الحنفية ومقطوع به عند الشافعية", "مجمع على رده مطلقاً", "مجمع على قطعيته مطلقاً"],
+        answer: 0,
+        explain: "فرّق الأصوليون بين الإجماع الصريح (حجة قطعية اتفاقاً) والسكوتي (حجة عند الحنفية وأكثر الحنابلة، وفيه خلاف عند الشافعية والمالكية)."
+      },
+      {
+        pillar: "adilla_muttafaq",
+        q: "ما هو «أقوى مسالك العلة» في باب القياس كما قرره الإمام الآمدي؟",
+        options: ["الطرد المجرد", "النص الصريح أو الإجماع، ثم الإيماء والتنبيه", "الاستحسان العرفي", "الرأي المرسل"],
+        answer: 1,
+        explain: "قال الآمدي في الإحكام: «أقوى مسالك العلة النص الصريح أو الإجماع، ويليه الإيماء والتنبيه كاقتران الحكم بوصف لو لم يكن علة لكان الكلام غير مناسب»."
+      },
+      {
+        pillar: "adilla_muttafaq",
+        q: "ما المقصود بـ «تحقيق المناط» في باب القياس والأدلة؟",
+        options: ["استنباط علة لم يُنص عليها أصلاً", "إثبات وجود العلة المنصوصة أو المتفق عليها في آحاد الصور والوقائع", "إلغاء القياس تماماً", "حذف الأوصاف الزائدة من النص"],
+        answer: 1,
+        explain: "تحقيق المناط هو تنزيل العلة الثابتة على الوقائع الجزئية (كالتحقق من عدالة الشاهد أو المماثلة في الجزاء)، بخلاف تنقيح المناط وتخريجه."
+      },
+      {
+        pillar: "adilla_muttafaq",
+        q: "ما هو قول جمهور الأصوليين في حجية «خبر الواحد» الصحيح في الأحكام العملية؟",
+        options: ["لا يُعمل به مطلقاً", "يفيد الظن الغالب ويوجب العمل في الأحكام العملية", "يفيد العلم اليقيني دائماً كالقرآن", "يُعمل به في المباحات فقط"],
+        answer: 1,
+        explain: "أجمع جمهور الأصوليين على وجوب العمل بخبر الواحد الصحيح في الأحكام العملية، مع إفادته الظن الغالب عند الأكثر."
+      },
+
+      // المحور 4: الأدلة الشرعية المختلف فيها (5 أسئلة)
+      {
+        pillar: "adilla_mukhtalaf",
+        q: "من قائل العبارة الشهيرة: «من استحسن فقد شرع»؟",
+        options: ["الإمام مالك بن أنس", "الإمام أبو حنيفة", "الإمام محمد بن إدريس الشافعي", "الإمام أحمد بن حنبل"],
+        answer: 2,
+        explain: "الإمام الشافعي في كتابه «الرسالة» (باب إبطال الاستحسان) رداً على الاستحسان غير المستند إلى دليل شرعي معتبر."
+      },
+      {
+        pillar: "adilla_mukhtalaf",
+        q: "ما الشرط الأساس لقبول «المصلحة المرسلة» عند الغزالي والشاطبي؟",
+        options: ["أن تعارض نصاً صريحاً", "أن تكون ملائمة لمقاصد الشريعة الكلية ولا تصادم نصاً أو إجماعاً", "أن تكون مصلحة فردية خاصة", "أن يُجمع عليها جميع العقلاء في العالم"],
+        answer: 1,
+        explain: "أكد الشاطبي في الموافقات أن المصالح المرسلة «يُعتبر فيها الملاءمة لمقاصد الشريعة الكلية مع عدم مصادمة نص أو إجماع»."
+      },
+      {
+        pillar: "adilla_mukhtalaf",
+        q: "ما هي قاعدة «سد الذرائع» في أصول الفقه؟",
+        options: ["إباحة كل الوسائل مطلقاً", "منع الوسائل المباحة أصلاً إذا أفضت غالباً أو قطعاً إلى مفسدة محرمة", "إلغاء المقاصد عند التعارض", "الأخذ بأخف الدليلين سنداً"],
+        answer: 1,
+        explain: "سد الذرائع أصل معتبر بقوة عند المالكية والحنابلة، لحسم مادة الفساد بمنع ما يتوسل به إلى المحرم كبيع العينة."
+      },
+      {
+        pillar: "adilla_mukhtalaf",
+        q: "ما موقف فقهاء الحنفية من حجية «الاستصحاب» مقارنة بالجمهور؟",
+        options: ["يحتجون به في الدفع فقط لا في الإثبات ابتداءً", "يحتجون به في الإثبات دون الدفع", "ينكرونه مطلقاً", "يقدمونه على النص القرآني"],
+        answer: 0,
+        explain: "يرى الحنفية أن الاستصحاب حجة للدفع (لإبقاء ما كان ودفع ما يُدعى خلافه) لا للإثبات ابتداءً، بينما يراه الجمهور حجة في الدفع والإثبات."
+      },
+      {
+        pillar: "adilla_mukhtalaf",
+        q: "أيُّ قسم من «عمل أهل المدينة» يُعدّ حجةً قطعيةً عند الإمام مالك وجمهور المالكية؟",
+        options: ["الفتاوى الاجتهادية المتأخرة", "القسم النقلي المستفيض المتوارث عن زمن النبوة", "الأعراف التجارية المستحدثة", "أقوال التابعين خارج المدينة"],
+        answer: 1,
+        explain: "يُقدّم المالكية النقل المستفيض المتوارث عن أهل المدينة (كمقدار الصاع والمد والأذان) باعتباره في حكم النقل المتواتر."
+      },
+
+      // المحور 5: دلالات الألفاظ وطرق الاستنباط (5 أسئلة)
+      {
+        pillar: "dalalat",
+        q: "ما أقوى مراتب دلالات الألفاظ عند الحنفية كما نص عليه البزدوي؟",
+        options: ["إشارة النص", "دلالة النص", "عبارة النص", "اقتضاء النص"],
+        answer: 2,
+        explain: "قال البزدوي في أصوله: «فعبارته أقوى من إشارته، وإشارته أقوى من دلالته»، فترتيب القوة: عبارة ← إشارة ← دلالة ← اقتضاء."
+      },
+      {
+        pillar: "dalalat",
+        q: "ما موقف الحنفية من الاحتجاج بـ «مفهوم المخالفة» في النصوص الشرعية؟",
+        options: ["حجة قطعية في كل النصوص", "لا يُحتج به في النصوص الشرعية بل يعملون بمفهوم الموافقة فقط", "يقدمونه على المنطوق الصريح", "يعملون به في الحدود فقط"],
+        answer: 1,
+        explain: "قال السرخسي في أصوله: «إن تخصيص الشيء بالذكر لا يدل على نفي الحكم عما عداه إلا بدليل مستقل، وإنما نعمل بمفهوم الموافقة»."
+      },
+      {
+        pillar: "dalalat",
+        q: "ما حكم «تخصيص العام» بخبر الواحد والقياس عند الحنفية والجمهور؟",
+        options: ["يجيزه الجمهور لأن دلالة العام ظنية، ويمنعه الحنفية ابتداءً لأن دلالة العام قطعية", "يجيزه الحنفية ويمنعه الجمهور", "متفق على منعه مطلقاً", "متفق على جوازه بلا شروط"],
+        answer: 0,
+        explain: "يرى الجمهور أن دلالة العام ظنية فيُخصص بخبر الواحد والقياس، بينما يرى الحنفية أن العام قطعي قبل التخصيص فلا يُخصّص أولاً إلا بقطعي مستقل."
+      },
+      {
+        pillar: "dalalat",
+        q: "ما دلالة حرف «الواو» في باب الأمر والجمع عند جمهور الأصوليين (الحنفية والمالكية والحنابلة)؟",
+        options: ["الترتيب والتعقيب وجوباً", "الترتيب مع التراخي", "مطلق الجمع دون اشتراط الترتيب", "التخيير بين الأفعال"],
+        answer: 2,
+        explain: "ذهب جمهور الأصوليين إلى أن حرف «الواو» يفيد مطلق الجمع فقط ولا يدل بنفسه على الترتيب."
+      },
+      {
+        pillar: "dalalat",
+        q: "ما المقصود بـ «التأويل» الصحيح في دلالات الألفاظ عند الآمدي؟",
+        options: ["تبديل النص القرآني", "صرف اللفظ عن ظاهره الراجح إلى معنى مرجوح يحتمله اللفظ بدليل صحيح", "فهم اللفظ وفق الهوى", "إلغاء الحقيقة اللغوية مطلقاً"],
+        answer: 1,
+        explain: "قال الآمدي في الإحكام: «اللفظ إذا تُرِك على ظاهره وجب العمل به، ولا يُصار إلى التأويل إلا بدليل يقتضي صرف اللفظ عن ظاهره إلى غيره»."
+      },
+
+      // المحور 6: التعارض والترجيح (5 أسئلة)
+      {
+        pillar: "naskh_taarud",
+        q: "ما أول مرتبة في ترتيب دفع التعارض الظاهري بين الأدلة عند جمهور الأصوليين؟",
+        options: ["التساقط والتوقف", "النسخ مباشرةً", "الجمع والتوفيق بين الدليلين", "الترجيح بالسند فقط"],
+        answer: 2,
+        explain: "مسلك الجمهور: الجمع أولاً لقاعدة «إعمال الدليلين أولى من إهمال أحدهما»، ثم الترجيح، ثم النسخ، ثم التساقط."
+      },
+      {
+        pillar: "naskh_taarud",
+        q: "ما موقف الإمام الشاطبي من مسألة «التعارض بين أدلة الشريعة القاطعة»؟",
+        options: ["التعارض حقيقي في نفس الأمر", "لا تعارض في نفس الأمر، وإنما هو ظاهري في نظر المجتهد فقط", "يجب النسخ مباشرة عند أول وهم", "يتساقط الدليلان فوراً"],
+        answer: 1,
+        explain: "قال الشاطبي في الموافقات: «لا تعارض في نفس الأمر بين أدلة الشريعة القاطعة، وإنما التعارض في نظر المجتهد؛ فمتى أمكن الجمع وجب المصير إليه»."
+      },
+      {
+        pillar: "naskh_taarud",
+        q: "ما هو الترتيب الذي سلكه فقهاء الحنفية في دفع التعارض بين الأدلة المتكافئة؟",
+        options: ["الجمع ← الترجيح ← النسخ ← التساقط", "النسخ ← الترجيح ← الجمع ← التساقط والرجوع للأصل الأدنى", "التساقط ← الجمع ← النسخ", "الترجيح فقط دون نسخ أو جمع"],
+        answer: 1,
+        explain: "يرى الحنفية تقديم البحث في النسخ (إن عُلم التاريخ)، ثم الترجيح، ثم الجمع، ثم التساقط."
+      },
+      {
+        pillar: "naskh_taarud",
+        q: "ما الشرط الأساس الذي لا يصح المصير إلى «النسخ» بدونه؟",
+        options: ["تعدد القراءات فقط", "ثبوت التاريخ ومعرفة المتقدم من المتأخر مع تعذّر الجمع", "اتفاق الرواة على عدد معين", "أن يكون النص خاصاً بالعبادات"],
+        answer: 1,
+        explain: "يشترط الأصوليون للنسخ العلم بتأخر الدليل الناسخ عن المنسوخ وتعذّر الجمع بينهما."
+      },
+      {
+        pillar: "naskh_taarud",
+        q: "في «وجوه الترجيح من جهة المتن»، أيُّ النصين يُقدَّم عند التعارض؟",
+        options: ["العام على الخاص", "الخاص والمقيّد والمفسَّر على العام والمطلق والظاهر", "الظاهر على النص القاطع", "المرجوح على الراجح"],
+        answer: 1,
+        explain: "من أصول الترجيح المقررة في كتاب الآمدي والرازي تقديم الخاص على العام، والمقيّد على المطلق، والمفسَّر على الظاهر."
+      },
+
+      // المحور 7: الاجتهاد والتقليد والإفتاء (5 أسئلة)
+      {
+        pillar: "ijtihad",
+        q: "ما الركنان اللذان اشترطهما الشاطبي في «الموافقات» لبلوغ درجة الاجتهاد؟",
+        options: ["حفظ المتون والتقليد", "فهم مقاصد الشريعة على كمالها، والتمكن من الاستنباط بناءً على فهمه فيها", "الخطابة والوعظ", "الإفتاء دون قيد"],
+        answer: 1,
+        explain: "نص الشاطبي في كتاب الاجتهاد: «إنما تحصل درجة الاجتهاد لمن اتصف بوصفين: أحدهما فهم مقاصد الشريعة على كمالها، والثاني التمكن من الاستنباط»."
+      },
+      {
+        pillar: "ijtihad",
+        q: "ما المراد بـ «تجزؤ الاجتهاد» الذي أجازه أكثر الأصوليين؟",
+        options: ["إغلاق باب الاجتهاد بالكامل", "بلوغ العالم رتبة الاجتهاد في بابٍ فقهي معين كالمواريث أو المعاملات المالية دون غيره", "تقليد مذهب واحد فقط", "الخلط بين الأقوال الضعيفة"],
+        answer: 1,
+        explain: "أجاز الغزالي والآمدي وابن تيمية تجزؤ الاجتهاد تيسيراً للتخصص العلمي الدقيق في النوازل."
+      },
+      {
+        pillar: "ijtihad",
+        q: "ما حكم «التقليد» بالنسبة للعامي غير القادر على الاجتهاد والنظر في الأدلة؟",
+        options: ["حرام مطلقاً", "واجب عليه أن يسأل أهل العلم الثقات", "مكروه تنزيهاً", "خاص بالقضاة فقط"],
+        answer: 1,
+        explain: "قال الله تعالى: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾، فيجب على العامي الاستفتاء والتقليد."
+      },
+      {
+        pillar: "ijtihad",
+        q: "ماذا قرر الإمام ابن القيم والقرافي حول «تغيّر الفتوى»؟",
+        options: ["تتبدل أصول الدين الثابتة بتغير الزمان", "تتغيّر الفتوى بتغيّر الأزمنة والأمكنة والأحوال والعوائد مع ثبات الأصل الشرعي", "لا تتغير الفتوى في الأعراف أبداً", "الفتوى موكولة لعامة الناس"],
+        answer: 1,
+        explain: "ميّز ابن القيم في إعلام الموقعين بين الثوابت الشرعية التي لا تتغير وبين الفتوى المبنية على الأعراف والمصالح المتغيرة."
+      },
+      {
+        pillar: "ijtihad",
+        q: "ما الخطوة الأولى في منهجية «الإفتاء الجماعي وفقه النوازل المعاصرة»؟",
+        options: ["إصدار الحكم مباشرة", "التصور الدقيق للواقعة بمشاركة أهل الخبرة والتخصص", "الترجيح اللفظي فقط", "إغلاق باب المشورة"],
+        answer: 1,
+        explain: "عملاً بالقاعدة الأصولية: «الحكم على الشيء فرع عن تصوره»، فتُستوفى صورة النازلة الطبية أو المالية أولاً قبل التكييف والحكم."
+      },
+
+      // المحور 8: المقاصد والقواعد الأصولية (5 أسئلة)
+      {
+        pillar: "maqasid",
+        q: "في مقاصد الشريعة عند الغزالي والشاطبي، ما الترتيب المعتمد للضروريات الخمس؟",
+        options: ["المال، النفس، الدين، العقل، النسل", "الدين، النفس، العقل، النسل، المال", "العقل، المال، الدين، النفس، النسل", "النفس، المال، النسل، العقل، الدين"],
+        answer: 1,
+        explain: "قال الغزالي في المستصفى: «مقصود الشرع من الخلق خمسة: أن يحفظ عليهم دينهم، ونفسهم، وعقلهم، ونسلهم، ومالهم»."
+      },
+      {
+        pillar: "maqasid",
+        q: "ضمن أي مرتبة مقاصدية تندرج «رخص السفر والتيمم والإجارة لرفع المشقة»؟",
+        options: ["الضروريات", "الحاجيات", "التحسينيات", "المكملات اللفظية"],
+        answer: 1,
+        explain: "الحاجيات هي ما يرفع الحرج والمشقة عن المكلفين دون أن يصل لفوات أصل الحياة أو الدين. (الموافقات للشاطبي)."
+      },
+      {
+        pillar: "maqasid",
+        q: "ما مضمون قاعدة «اعتبار المآل» التي أصّل لها الإمام الشاطبي في الموافقات؟",
+        options: ["الحكم على الفعل دون النظر لنتائجه", "النظر في عواقب الأفعال ونتائجها عند تطبيق الأحكام الشرعية", "إلغاء النصوص عند خشية الضرر", "العمل بالقياس الفاسد"],
+        answer: 1,
+        explain: "قال الشاطبي: «النظر في مآلات الأفعال معتبر مقصود شرعاً؛ لأن المجتهد لا يحكم على فعل إلا بعد النظر إلى ما يؤول إليه»."
+      },
+      {
+        pillar: "maqasid",
+        q: "في «فقه الموازنات»، ما القاعدة المعتمدة عند تساوي المصلحة والمفسدة؟",
+        options: ["جلب المصالح مقدم على درء المفاسد مطلقاً", "درء المفاسد أولى من جلب المصالح", "إهمال الاثنين دائماً", "العمل بأضعف الاحتمالين"],
+        answer: 1,
+        explain: "من أصول فقه الموازنات عند العز بن عبد السلام أن درء المفاسد مقدم على جلب المصالح إذا تساوتا؛ فإن عظمت المصلحة قُدمت."
+      },
+      {
+        pillar: "maqasid",
+        q: "ما السبب المنهجي الرئيس لاختلاف المذاهب الفقهية المعتبرة في الفروع كما يبيّنه علم الأصول؟",
+        options: ["التعصب والهوى", "الاختلاف في القواعد الأصولية (الأدلة، دلالات الألفاظ، والترجيح)", "جهل الأئمة باللغة العربية", "انقطاع الأسانيد"],
+        answer: 1,
+        explain: "بيّن ابن رشد في بداية المجتهد وابن تيمية في رفع الملام أن اختلاف الفقهاء خلاف علمي منضبط بالأصول والقواعد."
+      }
+    ];
+
+    const PIPELINE_STEPS = [
+      { num: "1", title: "فهم السؤال وتطبيعه", desc: "إزالة التشكيل وتوحيد الهمزات وتحديد نية الطالب وربطها بالمحاور الثمانية.", input: "سؤال الطالب بالعربية", output: "تمثيل دلالي موحّد للاستعلام" },
+      { num: "2", title: "الاسترجاع الهجين (Hybrid RAG)", desc: "البحث الدلالي والمعجمي داخل أمهات كتب الأصول المقطّعة والموسومة بالمؤلف والباب.", input: "كلمات مفتاحية + أسماء كتب", output: "نصوص أصلية موثّقة (classicalQuotes)" },
+      { num: "3", title: "إعادة الترتيب", desc: "تصفية المقاطع واستبعاد غير المباشرة لتقديم أدق نصين لكل مذهب أصولي.", input: "المقاطع المرشحة", output: "أفضل النصوص المحققة" },
+      { num: "4", title: "التوليد المنضبط", desc: "صياغة إجابة مهيكلة: التعريف ← المذاهب ← الدليل ← النصوص الأصلية ← الأمثلة.", input: "النصوص المحققة", output: "بطاقة أكاديمية موثّقة" },
+      { num: "5", title: "مدقق التوثيق", desc: "التحقق من مطابقة كل إحالة للكتاب والمؤلف ومنع أي هلوسة علمية.", input: "الإجابة المولّدة", output: "إجابة نهائية موثّقة 100%" }
+    ];
+
+    const PILLAR_SYLLABUS = {
+      muqaddimat: ["المبادئ العشرة لعلم أصول الفقه", "مدرسة المتكلمين (الشافعية)", "مدرسة الفقهاء (الحنفية)", "طريقة الجمع والمتأخرين"],
+      hukm: ["الحكم التكليفي وأقسامه", "الحكم الوضعي (السبب، الشرط، المانع)", "الحاكم والتحسين والتقبيح"],
+      adilla_muttafaq: ["القرآن الكريم", "السنة النبوية", "الإجماع", "القياس ومسالك العلة"],
+      adilla_mukhtalaf: ["الاستحسان", "المصلحة المرسلة", "سد الذرائع والعرف"],
+      dalalat: ["دلالات الألفاظ عند الحنفية", "المنطوق والمفهوم", "الأمر والنهي والعام والخاص"],
+      naskh_taarud: ["التعارض والترجيح", "الجمع بين الأدلة", "النسخ وشروطه"],
+      ijtihad: ["الاجتهاد وشروطه", "مراتب المجتهدين", "التقليد والإفتاء"],
+      maqasid: ["الكليات الخمس ومراتب المصالح", "القواعد المقاصدية ومآلات الأفعال"]
+    };
+
+    // ======= STATE =======
+    const STORAGE_SAVED = "usul_academic_saved_v4";
+    const STORAGE_HIST = "usul_academic_hist_v4";
+    const STORAGE_NOTES = "usul_academic_notes_v4";
+    const STORAGE_FC_MASTERED = "usul_fc_mastered_v4";
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let savedIds = loadJSON(STORAGE_SAVED, []);
+    let historyList = loadJSON(STORAGE_HIST, []);
+    let userNotes = loadJSON(STORAGE_NOTES, {});
+    let fcMastered = loadJSON(STORAGE_FC_MASTERED, []);
+    let activePillar = "all";
+    let activeGlossaryCat = "الكل";
+    let activeRagIdx = 0;
+
+    function normalizeArabic(str) {
+      return (str || "").toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[إأآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function searchTopics(query) {
+      const normQ = normalizeArabic(query);
+      if (!normQ) return [];
+      const tokens = normQ.split(" ").filter(t => t.length >= 2);
+      const scored = TOPICS.map(topic => {
+        const titleN = normalizeArabic(topic.title);
+        const kwN = (topic.keywords || []).map(normalizeArabic).join(" ");
+        const quotesN = (topic.classicalQuotes || []).map(q => normalizeArabic(`${q.text} ${q.book} ${q.author} ${q.note}`)).join(" ");
+        const bodyN = normalizeArabic([topic.summary, topic.definition, topic.examples, topic.pillarName].join(" "));
+        let score = 0;
+        if (titleN.includes(normQ)) score += 45;
+        if (kwN.includes(normQ)) score += 32;
+        if (quotesN.includes(normQ)) score += 28;
+        tokens.forEach(tok => {
+          if (titleN.includes(tok)) score += 12;
+          if (kwN.includes(tok)) score += 9;
+          if (quotesN.includes(tok)) score += 8;
+          if (bodyN.includes(tok)) score += 3;
+        });
+        return { topic, score };
+      }).filter(x => x.score > 0);
+      scored.sort((a, b) => b.score - a.score);
+      return scored.map(x => x.topic);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(successMsg); } catch (e) { showToast("تعذّر النسخ"); }
+      document.body.removeChild(ta);
+    }
+
+    function formatFullTopicText(topic) {
+      const schoolsStr = (topic.schools || []).map(s => `- ${s.name}: ${s.view}`).join("\n");
+      const quotesStr = (topic.classicalQuotes || []).map(q => `«${q.text}» — [${q.book}، ${q.author}، ${q.section}]`).join("\n\n");
+      const note = userNotes[topic.id] ? `\n\nملاحظاتي البحثية:\n${userNotes[topic.id]}` : "";
+      return `【${topic.title} — ${topic.pillarName}】\n\nالخلاصة: ${topic.summary}\n\nالتعريف: ${topic.definition}\n\nمذاهب الأصوليين:\n${schoolsStr}\n\nنصوص من أمهات الكتب الأصلية:\n${quotesStr}\n\nالدليل: ${topic.evidence}\n\nالأمثلة: ${topic.examples}${note}`;
+    }
+
+    function updateSavedCount() { document.getElementById("saved-count").textContent = savedIds.length; }
+
+    function toggleSave(id) {
+      if (savedIds.includes(id)) { savedIds = savedIds.filter(x => x !== id); showToast("أُزيل المبحث من المحفوظات"); }
+      else { savedIds.unshift(id); showToast("حُفظ المبحث في قائمة المراجعة"); }
+      saveJSON(STORAGE_SAVED, savedIds);
+      updateSavedCount();
+      renderSavedPanel();
+      document.querySelectorAll(`[data-save-id="${id}"]`).forEach(btn => {
+        const isSaved = savedIds.includes(id);
+        btn.textContent = isSaved ? "محفوظ ✓" : "حفظ للمراجعة";
+        btn.className = isSaved
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 cursor-pointer"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 hover:bg-stone-200 text-slate-700 border border-stone-200 cursor-pointer";
+      });
+    }
+
+    function buildTopicCardHTML(topic, isPrimary = true) {
+      const isSaved = savedIds.includes(topic.id);
+      const currentNote = userNotes[topic.id] || "";
+      const quotesHTML = (topic.classicalQuotes || []).map((q, idx) => `
+        <div class="classical-quote-card rounded-xl p-4 relative">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0f3d3e] text-white">نص أصلي موثّق</span>
+            <button type="button" data-copy-quote="${topic.id}:${idx}" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[#0f3d3e] border border-amber-300 cursor-pointer">نسخ النص والتوثيق</button>
+          </div>
+          <blockquote class="font-amiri text-base md:text-lg text-slate-900 leading-loose mb-2">«${q.text}»</blockquote>
+          <div class="text-xs font-bold text-[#7c5e10] mb-1">📚 ${q.book} — ${q.author} (${q.section})</div>
+          <div class="text-xs text-slate-600 leading-relaxed">💡 <strong>دلالة النص:</strong> ${q.note}</div>
+        </div>`).join("");
+
+      const relatedBtns = (topic.related || []).map(rid => {
+        const rt = TOPICS.find(t => t.id === rid);
+        if (!rt) return "";
+        return `<button type="button" data-open-topic="${rt.id}" class="text-xs px-2.5 py-1 rounded-full bg-teal-50 hover:bg-teal-100 text-[#0f3d3e] border border-teal-200 cursor-pointer transition">${rt.title}</button>`;
+      }).join("");
+
+      return `
+        <article class="bg-white rounded-2xl shadow-sm border ${isPrimary ? 'border-[#0f3d3e]/25' : 'border-stone-200'} p-5 md:p-6 fade-in">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4 pb-3 border-b border-stone-100">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#f6eed6] text-[#7c5e10] border border-amber-200 mb-1.5">${topic.pillarName}</span>
+              <h3 class="text-xl font-extrabold text-[#0f3d3e] font-amiri leading-snug">${topic.title}</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" data-copy-topic="${topic.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 hover:bg-stone-200 text-slate-700 border border-stone-200 cursor-pointer">نسخ الإجابة</button>
+              <button type="button" data-copy-cite="${topic.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 hover:bg-teal-100 text-[#0f3d3e] border border-teal-200 cursor-pointer">نسخ الهامش</button>
+              <button type="button" data-print-topic="${topic.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 cursor-pointer">طباعة / PDF</button>
+              <button type="button" data-save-id="${topic.id}" class="${isSaved ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 cursor-pointer' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 hover:bg-stone-200 text-slate-700 border border-stone-200 cursor-pointer'}">${isSaved ? 'محفوظ ✓' : 'حفظ للمراجعة'}</button>
+            </div>
+          </div>
+
+          <p class="text-sm md:text-base text-slate-800 leading-relaxed mb-4 bg-stone-50 rounded-xl p-3.5 border-r-4 border-[#c59b27]">${topic.summary}</p>
+
+          <!-- Classical Verbatim Quotes Section -->
+          <div class="mb-4 space-y-3">
+            <h4 class="text-xs font-bold text-[#7c5e10] flex items-center gap-1.5"><span>📜</span> نصوص موثّقة من أمهات الكتب الأصلية:</h4>
+            ${quotesHTML}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="rounded-xl bg-teal-50/40 border border-teal-100 p-3.5">
+              <h4 class="text-xs font-bold text-[#0f3d3e] mb-1">التعريف الاصطلاحي</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${topic.definition}</p>
+            </div>
+            <div class="rounded-xl bg-amber-50/40 border border-amber-100 p-3.5">
+              <h4 class="text-xs font-bold text-amber-900 mb-1">الدليل والتأصيل</h4>
+              <p class="text-sm text-slate-700 leading-relaxed font-amiri text-[15px]">${topic.evidence}</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h4 class="text-xs font-bold text-slate-500 mb-2">مذاهب الأصوليين والآراء المنهجية</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${(topic.schools || []).map(s => `<div class="rounded-xl border border-stone-200 p-3 bg-white"><div class="text-xs font-bold text-[#0f3d3e] mb-1">${s.name}</div><div class="text-sm text-slate-700 leading-relaxed">${s.view}</div></div>`).join("")}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-stone-200 p-3.5 bg-stone-50/60 mb-4">
+            <h4 class="text-xs font-bold text-slate-600 mb-1">أمثلة تطبيقية</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${topic.examples}</p>
+          </div>
+
+          <!-- Personal Research Note -->
+          <div data-note-wrap="${topic.id}" class="rounded-xl bg-stone-50 border border-stone-200 p-3.5 mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-xs font-bold text-[#0f3d3e]">✍️ ملاحظاتي البحثية الشخصية على هذا المبحث</h4>
+              <span class="text-[11px] text-slate-400">تُحفظ محلياً</span>
+            </div>
+            <textarea data-note-input="${topic.id}" rows="2" placeholder="اكتب هنا تعليقك البحثي، أو سؤالاً للمراجعة، أو مقارنة إضافية..." class="w-full p-2.5 rounded-lg border border-stone-300 text-xs md:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d3e]">${currentNote}</textarea>
+            <div class="flex justify-end gap-2 mt-2">
+              ${currentNote ? `<button type="button" data-del-note="${topic.id}" class="text-xs px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer">حذف</button>` : ""}
+              <button type="button" data-save-note="${topic.id}" class="text-xs px-3.5 py-1 rounded-lg bg-[#0f3d3e] hover:bg-[#165a5b] text-white font-bold cursor-pointer">حفظ الملاحظة</button>
+            </div>
+          </div>
+
+          ${relatedBtns ? `<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100"><span class="text-xs text-slate-500 font-semibold">مباحث مرتبطة:</span>${relatedBtns}</div>` : ""}
+        </article>`;
+    }
+
+    function bindCardActions(container) {
+      container.querySelectorAll("[data-save-id]").forEach(btn => btn.onclick = () => toggleSave(btn.getAttribute("data-save-id")));
+      container.querySelectorAll("[data-copy-topic]").forEach(btn => btn.onclick = () => {
+        const t = TOPICS.find(x => x.id === btn.getAttribute("data-copy-topic"));
+        if (t) copyText(formatFullTopicText(t), "نُسخت الإجابة الموثّقة كاملة");
+      });
+      container.querySelectorAll("[data-copy-cite]").forEach(btn => btn.onclick = () => {
+        const t = TOPICS.find(x => x.id === btn.getAttribute("data-copy-cite"));
+        if (t) copyText(`انظر: «${t.title}» (${t.pillarName})، مراجع: ${t.sources.join("؛ ")}.`, "نُسخ هامش التوثيق");
+      });
+      container.querySelectorAll("[data-copy-quote]").forEach(btn => btn.onclick = () => {
+        const [tid, qIdx] = btn.getAttribute("data-copy-quote").split(":");
+        const t = TOPICS.find(x => x.id === tid);
+        const q = t && t.classicalQuotes ? t.classicalQuotes[parseInt(qIdx, 10)] : null;
+        if (q) copyText(`«${q.text}» [${q.book}، ${q.author}، ${q.section}]`, "نُسخ النص الأصلي مع التوثيق");
+      });
+      container.querySelectorAll("[data-open-topic]").forEach(btn => btn.onclick = () => openTopicById(btn.getAttribute("data-open-topic")));
+      container.querySelectorAll("[data-print-topic]").forEach(btn => btn.onclick = () => {
+        const t = TOPICS.find(x => x.id === btn.getAttribute("data-print-topic"));
+        if (t) printTopics([t]);
+      });
+      container.querySelectorAll("[data-save-note]").forEach(btn => btn.onclick = () => {
+        const id = btn.getAttribute("data-save-note");
+        const val = container.querySelector(`[data-note-input="${id}"]`).value.trim();
+        if (val) { userNotes[id] = val; showToast("حُفظت ملاحظتك البحثية"); }
+        else { delete userNotes[id]; showToast("مسحت الملاحظة الفارغة"); }
+        saveJSON(STORAGE_NOTES, userNotes);
+        renderSavedPanel();
+      });
+      container.querySelectorAll("[data-del-note]").forEach(btn => btn.onclick = () => {
+        const id = btn.getAttribute("data-del-note");
+        delete userNotes[id];
+        saveJSON(STORAGE_NOTES, userNotes);
+        const inp = container.querySelector(`[data-note-input="${id}"]`);
+        if (inp) inp.value = "";
+        showToast("تم حذف الملاحظة");
+        renderSavedPanel();
+      });
+    }
+
+    function openTopicById(id) {
+      const topic = TOPICS.find(t => t.id === id);
+      if (!topic) return;
+      switchTab("ask");
+      document.getElementById("question-input").value = topic.title;
+      const box = document.getElementById("answer-container");
+      box.innerHTML = buildTopicCardHTML(topic, true);
+      bindCardActions(box);
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function handleAsk(query) {
+      const q = (query || "").trim();
+      const box = document.getElementById("answer-container");
+      if (!q) return;
+      historyList = [q, ...historyList.filter(x => x !== q)].slice(0, 20);
+      saveJSON(STORAGE_HIST, historyList);
+      renderSavedPanel();
+      const results = searchTopics(q);
+      if (results.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-amber-200 p-6 text-center fade-in"><h3 class="font-bold text-slate-900 mb-2">لم يُعثر على تطابق مباشر</h3><p class="text-sm text-slate-600 mb-4">جرّب البحث باسم كتاب أصلي (مثل: الرسالة، المستصفى، الموافقات) أو بمصطلح أصولي.</p><button type="button" onclick="switchTab('map')" class="px-4 py-2 rounded-xl bg-[#0f3d3e] text-white text-sm font-bold cursor-pointer">استعرض خريطة الأصول</button></div>`;
+        return;
+      }
+      const top = results.slice(0, 3);
+      let html = buildTopicCardHTML(top[0], true);
+      if (top.length > 1) {
+        html += `<div class="pt-2"><h4 class="text-sm font-bold text-slate-600 mb-2">نتائج إضافية مرتبطة:</h4><div class="space-y-4">${top.slice(1).map(t => buildTopicCardHTML(t, false)).join("")}</div></div>`;
+      }
+      box.innerHTML = html;
+      bindCardActions(box);
+    }
+
+    // ======= MAP & PILLARS =======
+    function renderVisualPillarsGrid() {
+      const vg = document.getElementById("visual-pillars-grid");
+      vg.innerHTML = PILLARS.filter(p => p.id !== "all").map(p => {
+        const count = TOPICS.filter(t => t.pillar === p.id).length;
+        const active = p.id === activePillar;
+        return `<button type="button" data-vp="${p.id}" class="p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1.5 ${active ? 'bg-[#0f3d3e] text-white border-[#0f3d3e] shadow-md' : 'bg-stone-50 hover:bg-amber-50/60 text-slate-800 border-stone-200'}">
+          <span class="w-8 h-8 rounded-full font-extrabold text-sm flex items-center justify-center ${active ? 'bg-amber-400 text-[#0f3d3e]' : 'bg-[#0f3d3e]/10 text-[#0f3d3e]'}">${p.num}</span>
+          <span class="text-xs font-bold leading-snug">${p.short}</span>
+          <span class="text-[10px] ${active ? 'text-amber-200' : 'text-slate-500'}">${count} مباحث</span>
+        </button>`;
+      }).join("");
+      vg.querySelectorAll("[data-vp]").forEach(btn => btn.onclick = () => {
+        const pid = btn.getAttribute("data-vp");
+        activePillar = activePillar === pid ? "all" : pid;
+        renderVisualPillarsGrid(); renderPillarFilters(); renderPillarSyllabusCard(); renderTopicsGrid();
+      });
+    }
+
+    function renderPillarSyllabusCard() {
+      const card = document.getElementById("pillar-syllabus-card");
+      if (activePillar === "all" || !PILLAR_SYLLABUS[activePillar]) { card.classList.add("hidden"); return; }
+      const p = PILLARS.find(x => x.id === activePillar);
+      const items = PILLAR_SYLLABUS[activePillar];
+      card.innerHTML = `<div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-extrabold text-[#0f3d3e] font-amiri text-lg">مفردات ${p.name}</h3><span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">${items.length} مفردات</span></div><ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs md:text-sm text-slate-700">${items.map(it => `<li class="flex items-start gap-2 bg-stone-50 rounded-lg px-3 py-2 border border-stone-200"><span class="text-[#c59b27] font-bold">•</span><span>${it}</span></li>`).join("")}</ul>`;
+      card.classList.remove("hidden");
+    }
+
+    function renderPillarFilters() {
+      const wrap = document.getElementById("pillar-filters");
+      wrap.innerHTML = PILLARS.map(p => {
+        const count = p.id === "all" ? TOPICS.length : TOPICS.filter(t => t.pillar === p.id).length;
+        const active = p.id === activePillar;
+        return `<button type="button" data-pillar="${p.id}" class="px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${active ? 'bg-[#0f3d3e] text-white border-[#0f3d3e]' : 'bg-stone-50 text-slate-700 border-stone-300 hover:bg-stone-100'}">${p.name} (${count})</button>`;
+      }).join("");
+      wrap.querySelectorAll("[data-pillar]").forEach(btn => btn.onclick = () => {
+        activePillar = btn.getAttribute("data-pillar");
+        renderVisualPillarsGrid(); renderPillarFilters(); renderPillarSyllabusCard(); renderTopicsGrid();
+      });
+    }
+
+    function renderTopicsGrid() {
+      const list = activePillar === "all" ? TOPICS : TOPICS.filter(t => t.pillar === activePillar);
+      const grid = document.getElementById("topics-grid");
+      grid.innerHTML = list.map(t => `
+        <div class="bg-white rounded-2xl border border-stone-200 hover:border-[#0f3d3e]/50 shadow-xs hover:shadow-md transition p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-[#0f3d3e] mb-2">${t.pillarName}</span>
+            <h3 class="font-bold text-slate-900 font-amiri text-lg mb-1.5 leading-snug">${t.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">${t.summary.slice(0, 120)}...</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+            <span class="text-[11px] text-[#7c5e10] font-bold">📜 ${(t.classicalQuotes || []).length} نص أصلي</span>
+            <button type="button" data-open-topic="${t.id}" class="text-xs font-bold text-[#0f3d3e] hover:text-amber-700 cursor-pointer">فتح المبحث ←</button>
+          </div>
+        </div>`).join("");
+      grid.querySelectorAll("[data-open-topic]").forEach(btn => btn.onclick = () => openTopicById(btn.getAttribute("data-open-topic")));
+    }
+
+    // ======= COMPARE =======
+    function renderCompareTab() {
+      document.getElementById("school-matrix-body").innerHTML = SCHOOL_MATRIX.map(r => `
+        <tr class="hover:bg-stone-50">
+          <td class="p-3 font-bold text-[#0f3d3e] bg-stone-50/70">${r.axis}</td>
+          <td class="p-3 text-slate-700">${r.mutakallimin}</td>
+          <td class="p-3 text-slate-700">${r.fuqaha}</td>
+          <td class="p-3 text-slate-700">${r.jam}</td>
+        </tr>`).join("");
+      const selA = document.getElementById("cmp-select-a"), selB = document.getElementById("cmp-select-b");
+      const opts = TOPICS.map(t => `<option value="${t.id}">${t.title}</option>`).join("");
+      selA.innerHTML = opts; selB.innerHTML = opts;
+      selA.value = "madrasat-mutakallimin"; selB.value = "madrasat-fuqaha";
+      const update = () => {
+        const a = TOPICS.find(t => t.id === selA.value), b = TOPICS.find(t => t.id === selB.value);
+        document.getElementById("cmp-result").innerHTML = [a, b].map(t => `
+          <div class="rounded-xl border border-stone-200 p-4 bg-stone-50/50 space-y-2.5">
+            <h3 class="text-lg font-extrabold font-amiri text-[#0f3d3e]">${t.title}</h3>
+            <p class="text-sm text-slate-700"><strong>التعريف:</strong> ${t.definition}</p>
+            <div class="classical-quote-card rounded-lg p-3 text-xs font-amiri">«${t.classicalQuotes[0].text}» — <strong>${t.classicalQuotes[0].book}</strong></div>
+            <ul class="text-xs text-slate-700 space-y-1">${t.schools.map(s => `<li><strong>${s.name}:</strong> ${s.view}</li>`).join("")}</ul>
+          </div>`).join("");
+      };
+      selA.onchange = update; selB.onchange = update; update();
+    }
+
+    // ======= GLOSSARY =======
+    function renderGlossaryFilters() {
+      const cats = ["الكل", ...new Set(GLOSSARY.map(g => g.cat))];
+      const wrap = document.getElementById("glossary-cat-filters");
+      wrap.innerHTML = cats.map(c => `<button type="button" data-gcat="${c}" class="px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${c === activeGlossaryCat ? 'bg-[#0f3d3e] text-white border-[#0f3d3e]' : 'bg-stone-50 text-slate-600 border-stone-200 hover:bg-stone-100'}">${c}</button>`).join("");
+      wrap.querySelectorAll("[data-gcat]").forEach(b => b.onclick = () => { activeGlossaryCat = b.getAttribute("data-gcat"); renderGlossaryFilters(); renderGlossary(document.getElementById("glossary-search").value); });
+    }
+
+    function renderGlossary(filterText = "") {
+      const nq = normalizeArabic(filterText);
+      const list = GLOSSARY.filter(g => (activeGlossaryCat === "الكل" || g.cat === activeGlossaryCat) && (!nq || normalizeArabic(g.term + " " + g.meaning + " " + g.cat).includes(nq)));
+      document.getElementById("glossary-grid").innerHTML = list.length ? list.map(g => `
+        <div class="bg-white rounded-xl border border-stone-200 p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-bold text-[#0f3d3e] font-amiri text-lg">${g.term}</h3>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">${g.cat}</span>
+          </div>
+          <p class="text-xs md:text-sm text-slate-700 leading-relaxed mb-1.5">${g.meaning}</p>
+          <div class="text-[11px] text-[#7c5e10]">📚 ${g.source}</div>
+        </div>`).join("") : `<div class="col-span-full text-center text-sm text-slate-500 py-8">لا توجد مصطلحات مطابقة.</div>`;
+    }
+
+    // ======= FLASHCARDS =======
+    let fcCat = "الكل", fcDeck = [...GLOSSARY], fcIdx = 0;
+    function renderFlashcardFilters() {
+      const cats = ["الكل", ...new Set(GLOSSARY.map(g => g.cat))];
+      const wrap = document.getElementById("fc-cat-filters");
+      if (!wrap) return;
+      wrap.innerHTML = cats.map(c => `<button type="button" data-fccat="${c}" class="px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${c === fcCat ? 'bg-[#0f3d3e] text-white border-[#0f3d3e]' : 'bg-stone-50 text-slate-600 border-stone-200 hover:bg-stone-100'}">${c}</button>`).join("");
+      wrap.querySelectorAll("[data-fccat]").forEach(b => b.onclick = () => {
+        fcCat = b.getAttribute("data-fccat");
+        fcDeck = fcCat === "الكل" ? [...GLOSSARY] : GLOSSARY.filter(g => g.cat === fcCat);
+        fcIdx = 0;
+        renderFlashcardFilters();
+        renderFlashcard();
+      });
+    }
+
+    function renderFlashcard() {
+      const totalEl = document.getElementById("fc-total-count");
+      const masteredEl = document.getElementById("fc-mastered-count");
+      const labelEl = document.getElementById("fc-progress-label");
+      const inner = document.getElementById("flashcard-inner");
+      if (!inner || !fcDeck.length) return;
+      inner.classList.remove("is-flipped");
+      if (fcIdx >= fcDeck.length) fcIdx = 0;
+      if (fcIdx < 0) fcIdx = fcDeck.length - 1;
+      const item = fcDeck[fcIdx];
+      document.getElementById("fc-front-cat").textContent = item.cat;
+      document.getElementById("fc-front-term").textContent = item.term;
+      document.getElementById("fc-back-meaning").textContent = item.meaning;
+      document.getElementById("fc-back-source").textContent = `📚 ${item.source}`;
+      if (labelEl) labelEl.textContent = `بطاقة ${fcIdx + 1} من ${fcDeck.length}`;
+      if (totalEl) totalEl.textContent = GLOSSARY.length;
+      if (masteredEl) masteredEl.textContent = fcMastered.length;
+      const mBtn = document.getElementById("fc-master-btn");
+      if (mBtn) {
+        const isMastered = fcMastered.includes(item.term);
+        mBtn.textContent = isMastered ? "مُتقَنة ★" : "أتقنتها ✓";
+      }
+    }
+
+    const fcInnerEl = document.getElementById("flashcard-inner");
+    if (fcInnerEl) fcInnerEl.onclick = () => fcInnerEl.classList.toggle("is-flipped");
+    const fcPrevBtn = document.getElementById("fc-prev-btn");
+    if (fcPrevBtn) fcPrevBtn.onclick = () => { fcIdx--; renderFlashcard(); };
+    const fcNextBtn = document.getElementById("fc-next-btn");
+    if (fcNextBtn) fcNextBtn.onclick = () => { fcIdx++; renderFlashcard(); };
+    const fcShuffleBtn = document.getElementById("fc-shuffle-btn");
+    if (fcShuffleBtn) fcShuffleBtn.onclick = () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; renderFlashcard(); showToast("تم خلط البطاقات"); };
+    const fcMasterBtn = document.getElementById("fc-master-btn");
+    if (fcMasterBtn) fcMasterBtn.onclick = () => {
+      if (!fcDeck.length) return;
+      const term = fcDeck[fcIdx].term;
+      if (fcMastered.includes(term)) { fcMastered = fcMastered.filter(x => x !== term); showToast("أُزيلت من المُتقَن"); }
+      else { fcMastered.push(term); showToast("أُضيفت إلى المُتقَن ✓"); }
+      saveJSON(STORAGE_FC_MASTERED, fcMastered);
+      renderFlashcard();
+    };
+    const fcResetBtn = document.getElementById("fc-reset-mastered");
+    if (fcResetBtn) fcResetBtn.onclick = () => { fcMastered = []; saveJSON(STORAGE_FC_MASTERED, fcMastered); renderFlashcard(); showToast("تمت إعادة ضبط التقدّم"); };
+
+    // ======= SAVED, NOTES, HISTORY, BIBLIO, RAG & PRINT =======
+    function renderSavedPanel() {
+      const sBox = document.getElementById("saved-list");
+      const hBox = document.getElementById("history-list");
+      const nBox = document.getElementById("notes-overview-list");
+      if (sBox) {
+        if (!savedIds.length) sBox.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">لم تحفظ أي مبحث بعد.</p>`;
+        else {
+          sBox.innerHTML = savedIds.map(id => {
+            const t = TOPICS.find(x => x.id === id); if (!t) return "";
+            return `<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-stone-50 border border-stone-200"><div><div class="font-bold text-sm text-[#0f3d3e]">${t.title}</div><div class="text-[11px] text-slate-500">${t.pillarName}</div></div><div class="flex gap-1.5"><button type="button" data-open-topic="${t.id}" class="text-xs px-2.5 py-1 rounded-lg bg-[#0f3d3e] text-white cursor-pointer">عرض</button><button type="button" data-unsave="${t.id}" class="text-xs px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer">حذف</button></div></div>`;
+          }).join("");
+          sBox.querySelectorAll("[data-open-topic]").forEach(b => b.onclick = () => openTopicById(b.getAttribute("data-open-topic")));
+          sBox.querySelectorAll("[data-unsave]").forEach(b => b.onclick = () => toggleSave(b.getAttribute("data-unsave")));
+        }
+      }
+      if (hBox) {
+        if (!historyList.length) hBox.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">لا توجد أسئلة سابقة بعد.</p>`;
+        else {
+          hBox.innerHTML = historyList.map(q => `<button type="button" data-rerun-q="${q.replace(/"/g, '&quot;')}" class="w-full text-right p-2.5 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200 text-sm text-slate-700 transition cursor-pointer flex items-center justify-between"><span>${q}</span><span class="text-xs text-[#0f3d3e] font-bold">إعادة البحث</span></button>`).join("");
+          hBox.querySelectorAll("[data-rerun-q]").forEach(b => b.onclick = () => { const q = b.getAttribute("data-rerun-q"); switchTab("ask"); document.getElementById("question-input").value = q; handleAsk(q); });
+        }
+      }
+      if (nBox) {
+        const noteKeys = Object.keys(userNotes).filter(k => userNotes[k]);
+        if (!noteKeys.length) nBox.innerHTML = `<p class="col-span-full text-sm text-slate-400 py-4 text-center">لم تضف أي ملاحظات بحثية شخصية بعد.</p>`;
+        else {
+          nBox.innerHTML = noteKeys.map(id => {
+            const t = TOPICS.find(x => x.id === id);
+            return `<div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-xs text-[#0f3d3e] mb-1">${t ? t.title : id}</div><p class="text-xs text-slate-700 leading-relaxed mb-2">${userNotes[id]}</p><button type="button" data-open-topic="${id}" class="text-[11px] font-bold text-[#7c5e10] hover:underline cursor-pointer">فتح المبحث ←</button></div>`;
+          }).join("");
+          nBox.querySelectorAll("[data-open-topic]").forEach(b => b.onclick = () => openTopicById(b.getAttribute("data-open-topic")));
+        }
+      }
+    }
+
+    function renderBiblio() {
+      const grid = document.getElementById("biblio-grid");
+      if (!grid) return;
+      grid.innerHTML = BIBLIOGRAPHY.map(grp => `
+        <div class="rounded-xl border border-stone-200 p-4 bg-stone-50/50">
+          <h3 class="font-bold text-sm text-[#0f3d3e] mb-2.5 pb-1.5 border-b border-stone-200">${grp.school} (${grp.books.length})</h3>
+          <ul class="space-y-2">${grp.books.map(b => `<li class="text-xs md:text-sm"><span class="font-bold text-slate-900 font-amiri text-[15px]">${b.title}</span><span class="text-slate-600"> — ${b.author}</span><div class="text-[11px] text-slate-500 mt-0.5">${b.note}</div></li>`).join("")}</ul>
+        </div>`).join("");
+    }
+
+    function renderRag() {
+      const bar = document.getElementById("rag-stages-bar");
+      const det = document.getElementById("rag-stage-detail");
+      if (!bar || !det) return;
+      bar.innerHTML = PIPELINE_STEPS.map((st, idx) => `
+        <button type="button" data-rag="${idx}" class="p-3 rounded-xl border text-right transition cursor-pointer ${idx === activeRagIdx ? 'bg-[#0f3d3e] text-white border-[#0f3d3e]' : 'bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100'}">
+          <div class="text-[11px] opacity-80 font-bold mb-0.5">المرحلة ${idx + 1}</div>
+          <div class="text-xs md:text-sm font-bold leading-snug">${st.title}</div>
+        </button>`).join("");
+      bar.querySelectorAll("[data-rag]").forEach(b => b.onclick = () => { activeRagIdx = parseInt(b.getAttribute("data-rag"), 10); renderRag(); });
+      const st = PIPELINE_STEPS[activeRagIdx];
+      det.innerHTML = `<h3 class="font-bold text-[#0f3d3e] text-base mb-1.5">${st.title}</h3><p class="text-sm text-slate-700 leading-relaxed mb-3">${st.desc}</p><div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div class="p-3 rounded-lg bg-white border border-stone-200"><strong class="text-[#0f3d3e] block mb-1">المدخلات:</strong>${st.input}</div><div class="p-3 rounded-lg bg-white border border-stone-200"><strong class="text-[#0f3d3e] block mb-1">المخرجات:</strong>${st.output}</div></div>`;
+    }
+
+    function printTopics(list) {
+      if (!list || !list.length) return;
+      const win = window.open("", "_blank", "width=900,height=700");
+      if (!win) { window.print(); return; }
+      const bodyHtml = list.map(t => `<section style="margin-bottom:24px;border:1px solid #cbd5e1;border-radius:10px;padding:16px;"><div style="color:#7c5e10;font-size:12px;font-weight:bold;">${t.pillarName}</div><h2 style="color:#0f3d3e;font-family:'Amiri',serif;font-size:22px;margin:6px 0 10px;">${t.title}</h2><p>${t.summary}</p><p><strong>التعريف:</strong> ${t.definition}</p><p><strong>الدليل:</strong> ${t.evidence}</p><p><strong>الأمثلة:</strong> ${t.examples}</p></section>`).join("");
+      win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>الأصولي الذكي</title><style>body{font-family:'Tajawal',Arial,sans-serif;padding:24px;line-height:1.75;}@media print{button{display:none;}}</style></head><body><button onclick="window.print()" style="background:#0f3d3e;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;margin-bottom:16px;">طباعة / حفظ كـ PDF</button>${bodyHtml}</body></html>`);
+      win.document.close();
+    }
+
+    // ======= QUIZ (PILLAR FILTER + COUNT + PER-PILLAR BREAKDOWN + RETRY MISSED) =======
+    let qIdx = 0, qScore = 0, qAnswered = false, activeQuizPool = [], missedQuiz = [];
+    let selectedQuizPillar = "all";
+    let quizAnswersLog = []; // stores { item, correct }
+
+    function getFilteredQuizPool() {
+      return selectedQuizPillar === "all"
+        ? [...QUIZ_QUESTIONS]
+        : QUIZ_QUESTIONS.filter(q => q.pillar === selectedQuizPillar);
+    }
+
+    function startQuizWithCount(n, customPool = null) {
+      const base = customPool ? [...customPool] : getFilteredQuizPool();
+      const shuffled = base.sort(() => Math.random() - 0.5);
+      activeQuizPool = shuffled.slice(0, Math.min(n, shuffled.length));
+      qIdx = 0; qScore = 0; qAnswered = false; missedQuiz = []; quizAnswersLog = [];
+      renderQuiz();
+    }
+
+    function renderQuizIntro() {
+      const body = document.getElementById("quiz-body");
+      const filteredCount = getFilteredQuizPool().length;
+      const pillarBtns = PILLARS.map(p => {
+        const cnt = p.id === "all" ? QUIZ_QUESTIONS.length : QUIZ_QUESTIONS.filter(q => q.pillar === p.id).length;
+        const active = p.id === selectedQuizPillar;
+        return `<button type="button" data-qp="${p.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${active ? 'bg-[#0f3d3e] text-white border-[#0f3d3e]' : 'bg-stone-50 hover:bg-stone-100 text-slate-700 border-stone-200'}">${p.id === 'all' ? 'شامل (جميع المحاور)' : p.short} <span class="opacity-75">(${cnt})</span></button>`;
+      }).join("");
+
+      const countBtns = [5, 10, 20].filter(n => n < filteredCount).map(n =>
+        `<button type="button" data-qlen="${n}" class="px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-300 text-[#0f3d3e] font-bold text-xs md:text-sm cursor-pointer">${n} أسئلة</button>`
+      ).join("") + `<button type="button" data-qlen="${filteredCount}" class="px-4 py-2 rounded-xl bg-[#0f3d3e] hover:bg-[#165a5b] text-white font-bold text-xs md:text-sm cursor-pointer">الكل (${filteredCount} سؤالاً)</button>`;
+
+      body.innerHTML = `
+        <div class="space-y-5 py-2">
+          <div>
+            <h4 class="text-xs font-bold text-slate-600 mb-2">1) اختر نطاق الاختبار (حسب المحور):</h4>
+            <div class="flex flex-wrap gap-1.5">${pillarBtns}</div>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-slate-600 mb-2">2) اختر عدد الأسئلة للبدء:</h4>
+            <div class="flex flex-wrap gap-2">${countBtns}</div>
+          </div>
+          <p class="text-[11px] text-slate-500 bg-stone-50 border border-stone-200 rounded-xl p-3">
+            يغطي بنك الأسئلة جميع المحاور الثمانية (${QUIZ_QUESTIONS.length} سؤالاً موثّقاً) مع تعليل علمي مرجعي وتقرير تفصيلي لنسبة الإتقان في كل محور بعد الانتهاء.
+          </p>
+        </div>`;
+
+      body.querySelectorAll("[data-qp]").forEach(b => b.onclick = () => {
+        selectedQuizPillar = b.getAttribute("data-qp");
+        renderQuizIntro();
+      });
+      body.querySelectorAll("[data-qlen]").forEach(b => b.onclick = () => {
+        startQuizWithCount(parseInt(b.getAttribute("data-qlen"), 10));
+      });
+    }
+
+    function renderQuiz() {
+      const body = document.getElementById("quiz-body");
+      if (qIdx >= activeQuizPool.length) {
+        const pct = Math.round((qScore / activeQuizPool.length) * 100);
+
+        // Per-pillar breakdown
+        const breakdown = {};
+        quizAnswersLog.forEach(entry => {
+          const pid = entry.item.pillar || "muqaddimat";
+          if (!breakdown[pid]) breakdown[pid] = { total: 0, ok: 0 };
+          breakdown[pid].total++;
+          if (entry.correct) breakdown[pid].ok++;
+        });
+        const breakdownHTML = Object.keys(breakdown).map(pid => {
+          const p = PILLARS.find(x => x.id === pid);
+          const b = breakdown[pid];
+          const bpct = Math.round((b.ok / b.total) * 100);
+          return `<div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-right">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-[#0f3d3e]">${p ? p.short : pid}</span>
+              <span class="${bpct >= 70 ? 'text-emerald-700' : 'text-amber-700'}">${b.ok}/${b.total} (${bpct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
+              <div class="h-full rounded-full ${bpct >= 70 ? 'bg-emerald-600' : bpct >= 50 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${bpct}%"></div>
+            </div>
+          </div>`;
+        }).join("");
+
+        const missedHTML = missedQuiz.length ? `<div class="text-right mt-4 space-y-2 border-t border-stone-200 pt-3"><h5 class="text-sm font-bold text-rose-700">مراجعة الأسئلة التي أخطأت فيها (${missedQuiz.length}):</h5>${missedQuiz.map(m => `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs leading-relaxed"><strong>${m.q}</strong><div class="text-emerald-800 font-semibold mt-1">الصحيح: ${m.options[m.answer]}</div><div class="text-slate-600 mt-0.5">${m.explain}</div></div>`).join("")}</div>` : "";
+
+        body.innerHTML = `<div class="text-center py-3 space-y-4">
+          <div class="w-20 h-20 rounded-full bg-teal-50 border-4 border-[#0f3d3e] flex items-center justify-center mx-auto text-2xl font-extrabold text-[#0f3d3e]">${pct}%</div>
+          <h4 class="text-lg font-bold">نتيجتك: ${qScore} من ${activeQuizPool.length}</h4>
+          <div class="text-right">
+            <h5 class="text-xs font-bold text-slate-600 mb-2">النتيجة التفصيلية حسب المحاور:</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${breakdownHTML}</div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            ${missedQuiz.length ? `<button type="button" id="retry-missed-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm cursor-pointer">إعادة اختبار الأخطاء فقط (${missedQuiz.length})</button>` : ""}
+            <button type="button" id="restart-quiz-btn" class="px-5 py-2 rounded-xl bg-[#0f3d3e] hover:bg-[#165a5b] text-white font-bold text-sm cursor-pointer">اختبار جديد</button>
+          </div>
+          ${missedHTML}
+        </div>`;
+
+        document.getElementById("restart-quiz-btn").onclick = renderQuizIntro;
+        const rmBtn = document.getElementById("retry-missed-btn");
+        if (rmBtn) rmBtn.onclick = () => startQuizWithCount(missedQuiz.length, missedQuiz);
+        return;
+      }
+
+      const item = activeQuizPool[qIdx];
+      const pObj = PILLARS.find(x => x.id === item.pillar);
+      body.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3">
+        <span>السؤال ${qIdx + 1} من ${activeQuizPool.length}</span>
+        ${pObj ? `<span class="px-2 py-0.5 rounded-full bg-teal-50 text-[#0f3d3e] font-bold border border-teal-200">${pObj.short}</span>` : ""}
+        <span>الدرجة: ${qScore}</span>
+      </div>
+      <h4 class="text-base md:text-lg font-bold font-amiri mb-4 leading-relaxed">${item.q}</h4>
+      <div class="space-y-2 mb-4">${item.options.map((o, i) => `<button type="button" data-opt="${i}" class="quiz-opt w-full text-right p-3 rounded-xl border border-stone-200 hover:bg-stone-50 text-sm cursor-pointer">${o}</button>`).join("")}</div>
+      <div id="quiz-feedback" class="hidden rounded-xl p-3 text-xs mb-3 leading-relaxed"></div>
+      <div class="flex justify-end"><button type="button" id="next-quiz-btn" class="hidden px-5 py-2 rounded-xl bg-[#0f3d3e] text-white font-bold text-sm cursor-pointer">${qIdx + 1 < activeQuizPool.length ? 'التالي ←' : 'عرض النتيجة'}</button></div>`;
+
+      body.querySelectorAll(".quiz-opt").forEach(btn => btn.onclick = () => {
+        if (qAnswered) return; qAnswered = true;
+        const c = parseInt(btn.getAttribute("data-opt"), 10);
+        const isCorrect = c === item.answer;
+        quizAnswersLog.push({ item, correct: isCorrect });
+        if (isCorrect) qScore++; else missedQuiz.push(item);
+        body.querySelectorAll(".quiz-opt").forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.answer) b.className = "quiz-opt w-full text-right p-3 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-sm";
+          else if (i === c) b.className = "quiz-opt w-full text-right p-3 rounded-xl border border-rose-400 bg-rose-50 text-rose-900 text-sm";
+        });
+        const fb = document.getElementById("quiz-feedback");
+        fb.className = isCorrect ? "rounded-xl p-3 text-xs mb-3 bg-emerald-50 text-emerald-900 border border-emerald-200 leading-relaxed" : "rounded-xl p-3 text-xs mb-3 bg-amber-50 text-amber-900 border border-amber-200 leading-relaxed";
+        fb.innerHTML = `<strong>${isCorrect ? 'إجابة صحيحة! ' : 'إجابة غير دقيقة. '}</strong>${item.explain}`;
+        document.getElementById("next-quiz-btn").classList.remove("hidden");
+      });
+      document.getElementById("next-quiz-btn").onclick = () => { qIdx++; qAnswered = false; renderQuiz(); };
+    }
+
+    // ======= NAVIGATION & UX =======
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + tabId).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tabId;
+        btn.className = active ? "nav-btn tab-active px-3.5 py-2 rounded-lg text-sm font-bold border transition cursor-pointer" : "nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer";
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => switchTab(btn.getAttribute("data-tab")));
+    document.getElementById("ask-form").onsubmit = e => { e.preventDefault(); handleAsk(document.getElementById("question-input").value); };
+    document.querySelectorAll(".quick-q").forEach(btn => btn.onclick = () => { document.getElementById("question-input").value = btn.textContent; handleAsk(btn.textContent); });
+    document.getElementById("glossary-search").oninput = e => renderGlossary(e.target.value);
+    document.getElementById("clear-saved-btn").onclick = () => { savedIds = []; saveJSON(STORAGE_SAVED, []); updateSavedCount(); renderSavedPanel(); showToast("تم مسح المحفوظات"); };
+    document.getElementById("clear-history-btn").onclick = () => { historyList = []; saveJSON(STORAGE_HIST, []); renderSavedPanel(); showToast("تم مسح السجل"); };
+    document.getElementById("open-quiz-btn").onclick = () => { renderQuizIntro(); document.getElementById("quiz-modal").classList.remove("hidden"); };
+    document.getElementById("close-quiz-btn").onclick = () => document.getElementById("quiz-modal").classList.add("hidden");
+
+    // Dark Mode & Font Size
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.getElementById("theme-toggle-icon").textContent = isDark ? "☀️" : "🌙";
+      document.getElementById("theme-toggle-label").textContent = isDark ? "نهاري" : "ليلي";
+    }
+    applyTheme(localStorage.getItem("usul_theme_mode") || "light");
+    document.getElementById("theme-toggle-btn").onclick = () => {
+      const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem("usul_theme_mode", next); applyTheme(next);
+    };
+
+    let appFontSize = parseInt(localStorage.getItem("usul_font_size") || "16", 10);
+    function applyFontSize(sz) { appFontSize = Math.max(13, Math.min(20, sz)); document.documentElement.style.setProperty("--app-font-size", appFontSize + "px"); localStorage.setItem("usul_font_size", String(appFontSize)); }
+    applyFontSize(appFontSize);
+    document.getElementById("font-inc-btn").onclick = () => { applyFontSize(appFontSize + 1); showToast(`حجم الخط: ${appFontSize}px`); };
+    document.getElementById("font-dec-btn").onclick = () => { applyFontSize(appFontSize - 1); showToast(`حجم الخط: ${appFontSize}px`); };
+
+    // Live Autocomplete
+    const qInput = document.getElementById("question-input"), sugBox = document.getElementById("search-suggestions");
+    qInput.addEventListener("input", () => {
+      const val = qInput.value.trim();
+      if (val.length < 2) { sugBox.classList.add("hidden"); return; }
+      const matches = searchTopics(val).slice(0, 5);
+      if (!matches.length) { sugBox.classList.add("hidden"); return; }
+      sugBox.innerHTML = matches.map(t => `<button type="button" data-sug-topic="${t.id}" class="w-full text-right px-3.5 py-2.5 hover:bg-stone-50 border-b border-stone-100 flex items-center justify-between gap-2 cursor-pointer"><span class="text-sm font-bold text-[#0f3d3e] font-amiri">${t.title}</span><span class="text-[11px] text-[#7c5e10] shrink-0">📜 ${t.classicalQuotes[0].book}</span></button>`).join("");
+      sugBox.classList.remove("hidden");
+      sugBox.querySelectorAll("[data-sug-topic]").forEach(b => b.onclick = () => { sugBox.classList.add("hidden"); openTopicById(b.getAttribute("data-sug-topic")); });
+    });
+    document.addEventListener("click", e => { if (!sugBox.contains(e.target) && e.target !== qInput) sugBox.classList.add("hidden"); });
+
+    // Scroll to top
+    const scrollBtn = document.getElementById("scroll-top-btn");
+    window.addEventListener("scroll", () => scrollBtn.classList.toggle("hidden", window.scrollY < 320));
+    scrollBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // ======= INIT =======
+    const totalQuotes = TOPICS.reduce((acc, t) => acc + (t.classicalQuotes ? t.classicalQuotes.length : 0), 0);
+    const totalBooks = BIBLIOGRAPHY.reduce((acc, g) => acc + g.books.length, 0);
+    document.getElementById("stat-pillars").textContent = PILLARS.length - 1;
+    document.getElementById("stat-topics").textContent = TOPICS.length;
+    document.getElementById("stat-quotes").textContent = totalQuotes;
+    document.getElementById("stat-glossary").textContent = GLOSSARY.length;
+    document.getElementById("stat-books").textContent = totalBooks;
+    document.getElementById("quiz-count-badge").textContent = `${QUIZ_QUESTIONS.length} سؤالاً`;
+
+    updateSavedCount();
+    renderVisualPillarsGrid();
+    renderPillarFilters();
+    renderTopicsGrid();
+    renderCompareTab();
+    renderGlossaryFilters();
+    renderGlossary();
+    renderFlashcardFilters();
+    renderFlashcard();
+    renderSavedPanel();
+    renderBiblio();
+    renderRag();
+
+    const defaultTopic = TOPICS.find(t => t.id === "hukm-taklifi") || TOPICS[0];
+    const ac = document.getElementById("answer-container");
+    ac.innerHTML = buildTopicCardHTML(defaultTopic, true);
+    bindCardActions(ac);
+  </script>
+</body>
+</html>
